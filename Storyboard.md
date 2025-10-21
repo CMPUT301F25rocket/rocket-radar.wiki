@@ -1,5 +1,5 @@
 # Figma Screenshot
-<img width="1865" height="909" alt="Screenshot 2025-10-21 at 12 08 35" src="https://github.com/user-attachments/assets/8d2a9707-46da-4dc7-a308-27b702fa1f7a" />
+<img width="1920" height="1235" alt="Screenshot 2025-10-21 at 12 10 13" src="https://github.com/user-attachments/assets/e78e0c3a-4f8c-4d25-a7a7-e2cd42a2f9f8" />
 
 ## Figma Link
 
