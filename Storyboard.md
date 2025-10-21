@@ -6,7 +6,8 @@
   style="height: auto;"
 />
 
-
 ## Figma Link
 https://www.figma.com/design/sV9teU2Pgnsu4BfKCZX0kD/CMPUT-301-Lottery-App?node-id=0-1&p=f&t=vMM4BazCHtPOC9Kk-0
 
+## Moderator Storyboard
+![ModeratorView](https://github.com/user-attachments/assets/2419e816-81cd-4788-ada1-efc7b9578da9)
