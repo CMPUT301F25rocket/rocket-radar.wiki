@@ -11,5 +11,7 @@ https://www.figma.com/design/sV9teU2Pgnsu4BfKCZX0kD/CMPUT-301-Lottery-App?node-i
 
 To simulate the app in Figma, go [here](https://www.figma.com/proto/sV9teU2Pgnsu4BfKCZX0kD/CMPUT-301-Lottery-App?node-id=19-1220&t=JK0CrBNVORR2B2Jv-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=19%3A1220)
 
+**All of the User Stories are associated with a view in figma [here](https://github.com/CMPUT301F25rocket/rocket-radar/issues/56)**
+
 ## Moderator Storyboard
 ![ModeratorView](https://github.com/user-attachments/assets/2419e816-81cd-4788-ada1-efc7b9578da9)
