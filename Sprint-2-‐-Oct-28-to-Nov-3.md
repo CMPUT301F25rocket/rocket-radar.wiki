@@ -16,6 +16,11 @@
 ### Arthur
 
 ### Bernabe
+- Will implement the events filter in the waitlist within the Event View
+- Will pair program with Braden on connecting events to Firebase and assisting with notification integration
+- Will create tests for joining and leaving the waitlist
+- Will update the initial login logic for improved flow
+- Will complete user stories (US 01.01.01, US 01.01.02, US 01.01.03) and prepare them for review
 
 ### Braden
 - Pair programmed with Bernabe on connecting events to firebase
