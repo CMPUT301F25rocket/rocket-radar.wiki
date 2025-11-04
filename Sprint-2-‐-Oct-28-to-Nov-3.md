@@ -30,5 +30,9 @@
 - Setup push-notifications
 
 ### Matthew
+- CI script so we can all use dev and need to merge less frequently.
+- Fix styling on create event wizard boxes.
+- Fix binding to input views in create event wizard (make the inputs actually update the model).
+- Deal with sheets. Was a pain.
 
 ### Laurie
