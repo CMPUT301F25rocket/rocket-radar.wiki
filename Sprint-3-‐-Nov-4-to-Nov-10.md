@@ -7,14 +7,15 @@
 ### Braden
 
 ### Matthew
-- Pass `FirebaseFirestore` object to `CreateEventActivity` so event can be created.
-- Push event to firestore on create.
-- (US 02.04.01 #33) deal with image upload. Serialize to base64 and store in event document.
-- (US 02.04.02 #34) Refactor XML to use `Fragment` for each input section so they can be easily used in modify event activity.
-- Back button.
-- Input validation to gate next button on `CreateEventActivity`
-- QR code scanning by intent in `AndroidManifest.xml`
-- QR display by library.
+- [X] Pass `FirebaseFirestore` object to `CreateEventActivity` so event can be created.
+- [ ] Event categories
+- [ ] Push event to firestore on create.
+- [ ] (US 02.04.01 #33) deal with image upload. Serialize to base64 and store in event document.
+- [ ] (US 02.04.02 #34) Refactor XML to use `Fragment` for each input section so they can be easily used in modify event activity.
+- [ ] Back button.
+- [ ] Input validation to gate next button on `CreateEventActivity`
+- [ ] QR code scanning by intent in `AndroidManifest.xml`
+- [ ] QR display by library.
 
 ### Laurie
 
