@@ -15,3 +15,6 @@ To simulate the app in Figma, go [here](https://www.figma.com/proto/sV9teU2Pgnsu
 
 ## Moderator Storyboard
 ![ModeratorView](https://github.com/user-attachments/assets/2419e816-81cd-4788-ada1-efc7b9578da9)
+
+## Entrant Storyboard
+![Storyboard entrant](https://github.com/user-attachments/assets/836241fe-b4ba-4afe-8329-a91beb998b49)
