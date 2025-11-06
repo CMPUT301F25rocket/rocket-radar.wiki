@@ -39,3 +39,4 @@
 - Deal with sheets.
 
 ### Laurie
+- Started barebones login XMLs, files structure, and basic connections.
