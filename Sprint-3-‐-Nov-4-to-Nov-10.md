@@ -33,4 +33,6 @@
 ### Matthew
 
 ### Laurie
-
+- Added full Login XMLs and proper pathing with actions in nav_graph
+- Added full Login interaction with Firebase for creating accounts
+- Bug fixes for deleting accounts
