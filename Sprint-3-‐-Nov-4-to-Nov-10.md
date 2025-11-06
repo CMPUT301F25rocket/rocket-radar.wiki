@@ -33,6 +33,8 @@
 ### Matthew
 
 ### Laurie
-- Added full Login XMLs and proper pathing with actions in nav_graph
-- Added full Login interaction with Firebase for creating accounts
+- Added complete Login XMLs
+- Added complete Login pathing for new vs returning users
+- Added complete Login interaction with Firebase for creating accounts (no null users)
+- Added resume Login logic for repeated deletes
 - Bug fixes for deleting accounts
