@@ -1,4 +1,5 @@
 # Whole Application
+> Note to TA: Open image in new tab. The image below is .svg, so you can zoom in to see the diagram closer if its opened in a new tab.
 ![high level uml](media/uml-radar.svg)
 
 # Packages
