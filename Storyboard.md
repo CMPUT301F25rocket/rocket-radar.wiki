@@ -13,8 +13,11 @@ To simulate the app in Figma, go [here](https://www.figma.com/proto/sV9teU2Pgnsu
 
 **All of the User Stories are associated with a view in figma [here](https://github.com/CMPUT301F25rocket/rocket-radar/issues/56)**
 
+## Organizer Storyboard
+<img width="1689" height="943" alt="OrganizerStoryboard" src="https://github.com/user-attachments/assets/d148d5ae-2763-4d4c-a6f9-852198ec61bb" />
+
 ## Moderator Storyboard
-![ModeratorView](https://github.com/user-attachments/assets/2419e816-81cd-4788-ada1-efc7b9578da9)
+<img width="1428" height="933" alt="ModeratorStoryboard" src="https://github.com/user-attachments/assets/b20c0a89-b84b-47da-9349-068f725340eb" />
 
 ## Entrant Storyboard
-![Storyboard entrant](https://github.com/user-attachments/assets/836241fe-b4ba-4afe-8329-a91beb998b49)
+<img width="1343" height="948" alt="EntrantStoryboard" src="https://github.com/user-attachments/assets/1e5641ae-8d6f-4837-8628-e5010be0456d" />
