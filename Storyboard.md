@@ -12,9 +12,8 @@ To view the storyboards in Figma, go [here](https://www.figma.com/design/sV9teU2
 ## Organizer Storyboard
 <img alt="OrganizerStoryboard" src="https://github.com/user-attachments/assets/d148d5ae-2763-4d4c-a6f9-852198ec61bb" />
 
-## Mode
+## Moderator Storyboard
 <img alt="ModeratorStoryboardNew" src="https://github.com/user-attachments/assets/017c635b-41eb-4431-aa02-1af36d0f331b" />
-rator Storyboard
 
 ## Entrant Storyboard
 <img alt="EntrantStoryboardNew" src="https://github.com/user-attachments/assets/bbd103e5-383d-4147-899c-ab84132e65cb" />
