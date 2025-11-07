@@ -26,6 +26,7 @@
 - Will add tests for profile logic and firestore
 - Will add logic for deleting user account (US 01.02.04)
 - Will add documentation for code
+- Will complete missing storyboards
 ### Bernabe
 
 ### Braden
