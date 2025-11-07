@@ -13,6 +13,7 @@ To simulate the app in Figma, go [here](https://www.figma.com/proto/sV9teU2Pgnsu
 
 **All of the User Stories are associated with a view in figma [here](https://github.com/CMPUT301F25rocket/rocket-radar/issues/56)**
 
+To view the storyboards in Figma, go [here](https://www.figma.com/design/sV9teU2Pgnsu4BfKCZX0kD/CMPUT-301-Lottery-App?node-id=539-16911&p=f&t=rUphqDL8nxyQCqGg-0)
 ## Organizer Storyboard
 <img alt="OrganizerStoryboard" src="https://github.com/user-attachments/assets/d148d5ae-2763-4d4c-a6f9-852198ec61bb" />
 
