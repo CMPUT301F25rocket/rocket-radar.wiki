@@ -55,6 +55,7 @@
 - Updated the ui/storyboard
 - Touched up the UML for notifications
 - Created a fragment and xml file for the filtering
+- Added dependency location jar file for generation of javadoc
 
 ### Matthew
 
