@@ -2,9 +2,15 @@
 ## Assignments
 
 ### Arthur
+- Finish the profile
+
 ### Bernabe
+- Work on firebase relations from users and events
+- Work on filtering
 
 ### Braden
+- Work on sending notifications
+- Work on geolocation
 
 ### Matthew
 - [X] Pass `FirebaseFirestore` object to `CreateEventActivity` so event can be created.
