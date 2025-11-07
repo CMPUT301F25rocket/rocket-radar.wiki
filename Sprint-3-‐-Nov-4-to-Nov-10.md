@@ -27,9 +27,28 @@
 - Will add logic for deleting user account (US 01.02.04)
 - Will add documentation for code
 - Will complete missing storyboards
+
 ### Bernabe
+- Pair-programmed with Braden for to complete Geolocation 
+- Worked on filtering with Mathew
+- Fixed bugs from calling an old document key for firebase
+- Connected the disable geolocation permission from the app to the permission of the app in device settings
+- Pair-debugged with Braden to fix notification view
+- Worked on UML with Mathew
+- Generate javadocs for the files in the event folder
+- Add events that you've created My Events
+- Join and leave waitlist that adds users to events
 
 ### Braden
+- Pair-programmed with Bernabe for to complete Geolocation
+- Fixed bugs for join/leave waitlist and event creation persistence
+- Completed logic for sending notifications to users from specific groups
+- Pair-debugged with Bernabe to fix notification view
+- Implemented the toggle logic for receiving notifications
+- Generated javadocs for files in notifications and QR folders
+- Updated the ui/storyboard
+- Touched up the UML for notifications
+- Created a fragment and xml file for the filtering
 
 ### Matthew
 
