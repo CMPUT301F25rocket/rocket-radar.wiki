@@ -2,7 +2,7 @@
 ![diagram](media/uml-radar.svg)
 
 # Packages
-![diagram](media/eventmanagement.svg)
+![diagram](media/uml-eventmanagement.svg)
 ![diagram](media/uml-events.svg)
 ![diagram](media/uml-login.svg)
 ![diagram](media/uml-notifications.svg)
