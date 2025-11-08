@@ -44,6 +44,7 @@
 - Generate javadocs for the files in the event folder
 - Add events that you've created My Events
 - Join and leave waitlist that adds users to events
+- Major fix for geolocation
 
 ### Braden
 - Pair-programmed with Bernabe for to complete Geolocation
@@ -56,6 +57,8 @@
 - Touched up the UML for notifications
 - Created a fragment and xml file for the filtering
 - Added dependency location jar file for generation of javadoc
+- generated javadoc 
+- wrote unit tests for profile
 
 ### Matthew
 
