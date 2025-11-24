@@ -1,4 +1,4 @@
-# Week 3 - Nov 4 to Nov 10
+# Week 4 - Nov 11 to Nov 17
 ## Assignments
 - Enjoy Reading Week
 
