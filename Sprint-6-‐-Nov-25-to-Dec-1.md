@@ -2,6 +2,7 @@
 ## Assignments
 
 ### Arthur
+- Finishing admin related user stories, testing and documentation
 
 ### Bernabe
 - Led the planning, structure, and writing of the **group presentation script**  
@@ -20,6 +21,10 @@
 ## Sprint
 
 ### Arthur
+- Will make it so that demoting an organizer/admin to an entrant deletes all the events that the offending former organizer created following TA feedback and discussion of "US 03.07.01 As an administrator I want to remove organizers that violate app policy."
+- Will make it so that all references to a user when an admin deletes them are removed from event subcollections
+- Will make unit and mockito tests for profile and admin repositories
+- Will update admin related UML and crc cards
 
 ### Bernabe
 
