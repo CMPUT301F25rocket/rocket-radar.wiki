@@ -1,239 +1,33 @@
 classDiagram
-class ItemEntrantBinding {
-  -rootView: LinearLayout
-  +entrantName: TextView
-  +getRoot() LinearLayout
-  +inflate(inflater: LayoutInflater)$ ItemEntrantBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ ItemEntrantBinding
-  +bind(rootView: View)$ ItemEntrantBinding
-  +getRoot() View
-}
-class DataBindingTriggerClass
-class EventNotificationItemBinding {
-  -rootView: CardView
-  +eventBackgroundImage: ImageView
-  +eventTitleText: TextView
-  +scrim: View
-  +unreadIndicator: View
-  +updateDetailsText: TextView
-  +getRoot() CardView
-  +inflate(inflater: LayoutInflater)$ EventNotificationItemBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ EventNotificationItemBinding
-  +bind(rootView: View)$ EventNotificationItemBinding
-  +getRoot() View
-}
-class FilterModel.EventFilter {
-  +filter(event: Event)* boolean
-  +getFilterName()* String
-  #getFilterCategory() String
-}
-<<abstract>> FilterModel.EventFilter
-class QRGenerator {
-  +formatLink(eventId: String)$ String
-  +generate(content: String)$ Bitmap
-}
-class FragmentBrowseImagesBinding {
-  -rootView: ConstraintLayout
-  +fullImageList: RecyclerView
-  +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ FragmentBrowseImagesBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ FragmentBrowseImagesBinding
-  +bind(rootView: View)$ FragmentBrowseImagesBinding
-  +getRoot() View
-}
-class EventLotteryViewModel {
-  -eventLotteryFragment: EventLotteryFragment
-  -dateFormatter: SimpleDateFormat
-  +hasWaitlistCapacity: MutableLiveData
-  +hasLocationRequirement: MutableLiveData
-  +waitlistCapacity: MutableLiveData
-  +eventCapacity: MutableLiveData
-  +eventDate: MutableLiveData
-  +eventStartTime: MutableLiveData
-  +eventEndTime: MutableLiveData
-  +registrationStartDate: MutableLiveData
-  +initialSelectionStartDate: MutableLiveData
-  +finalAttendeeSelectionDate: MutableLiveData
-  +waitlistCapacityDisplay() LiveData
-  +eventCapacityDisplay() LiveData
-  +eventDateDisplay() LiveData
-  +eventStartTimeDisplay() LiveData
-  +eventEndTimeDisplay() LiveData
-  +registrationStartDateDisplay() LiveData
-  +initialSelectionStartDateDisplay() LiveData
-  +finalAttendeeSelectionDateDisplay() LiveData
-}
-class EventRepository.InvitedSizeListener {
-  +onSizeReceived(size: int)* void
-  +onInvitedEntrantsFetched(userIds: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.InvitedSizeListener
-class FragmentProfileBinding {
-  -rootView: ConstraintLayout
-  +accountSettingsButton: ImageButton
-  +appCriteriaButton: MaterialButton
-  +myEventRecyclerView: RecyclerView
-  +myEventsFilterButton: MaterialButton
-  +myHistoryFilterButton: MaterialButton
-  +profileImage: ImageView
-  +profileName: TextView
-  +profileToggleGroup: MaterialButtonToggleGroup
-  +rellyleyyel: RelativeLayout
-  +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ FragmentProfileBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ FragmentProfileBinding
-  +bind(rootView: View)$ FragmentProfileBinding
-  +getRoot() View
-}
-class MainActivity {
-  -navBarBinding: NavBarBinding
-  -adminModeManager: AdminModeManager
-  -TAG: String$
-  -mAuth: FirebaseAuth
-  -profileViewModel: ProfileViewModel
-  -previouslySelectedItemId: int
-  -loadingManager: LoadingManager
-  -hasCheckedLotteries: boolean
-  -fusedLocationClient: FusedLocationProviderClient
-  -navController: NavController
-  -repo: ProfileRepository
-  -isObserverInitialized: boolean
-  -requestNotificationPermissionLauncher: ActivityResultLauncher
-  -requestLocationPermissionLauncher: ActivityResultLauncher
-  #onCreate(savedInstanceState: Bundle) void
-  +setLoading(isLoading: boolean) void
-  +setLoading(isLoading: boolean, message: String) void
-  -askNotificationPermission() void
-  +onStart() void
-  #onNewIntent(intent: Intent) void
-  #onResume() void
-  -signInAnonymously() void
-  -handleUserSignIn(user: FirebaseUser) void
-  -checkGeolocationPermission(profile: ProfileModel) void
-  -fetchLastKnownLocation() void
-  +setBottomNavigationVisibility(visibility: int) void
-  -applyMenuVisibility(profile: ProfileModel, isAdminMode: boolean) void
-  -checkOrganizerEventsForLottery(profile: ProfileModel) void
-}
-class BR {
-  +_all: int$
-  +viewModel: int$
-}
-class LoginMainBinding {
-  -rootView: ConstraintLayout
-  +buttonCriteria: Button
-  +buttonStartScanning: Button
-  +imageView: ImageView
-  +loadingOverlayInclude: LayoutLoadingRadarBinding
-  +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ LoginMainBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ LoginMainBinding
-  +bind(rootView: View)$ LoginMainBinding
-  +getRoot() View
-}
-class ProfileFragment {
-  -accountSettingsButton: ImageButton
-  -criteriaButton: MaterialButton
-  -profileName: TextView
-  -profileViewModel: ProfileViewModel
-  -currentUserProfile: ProfileModel
-  -myEventRecyclerView: RecyclerView
-  -adapter: EventAdapter
-  -historyAdapter: EventHistoryAdapter
-  -toggleGroup: MaterialButtonToggleGroup
-  -allEvents: List
-  -displayedEvents: List
-  -eventRepository: EventRepository
+class BrowseUsersFragment {
+  -usersListView: ListView
+  -adapter: UsersListAdapter
+  -users: List
+  -adminRepository: AdminRepository
   +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -setupToggleListener() void
-  -observeUserProfile() void
-  -observeEvents() void
-  -filterAndDisplayEvents() void
-  +onEventClick(position: int, itemView: View) void
+}
+class EventRepository.UserLocationCallback {
+  +onLocationFetched(location: GeoPoint)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.UserLocationCallback
+class LoginStartScanningFragment {
+  -button_continue: Button
+  -TAG: String$
+  -username: String
+  -email: String
+  -phoneNumber: String
+  -deviceId: String
+  -uid: String
+  -profileViewModel: ProfileViewModel
+  -mAuth: FirebaseAuth
+  -isObserverInitialized: boolean
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  -setupUI(view: View) void
   +onResume() void
+  -updateOrCreateUser() void
+  -saveProfile(uid: String) void
 }
-class NotificationRepository {
-  -TAG: String$
-  -db: FirebaseFirestore
-  -userNotificationsRef: CollectionReference
-  +getMyNotifications() LiveData
-  +markNotificationAsRead(userNotificationId: String) void
-  +sendNotificationToGroup(title: String, body: String, eventId: String, groupCollection: String) void
-  -createAndFanOutNotification(title: String, body: String, eventId: String, usersToNotify: List) void
-  +getAllNotifications() LiveData
-  +sendNotificationToOrganizer(title: String, body: String, event: Event) void
-}
-class ViewInputEventGeneralBindingImpl {
-  -sIncludes: ViewDataBinding.IncludedLayouts$
-  -sViewsWithIds: SparseIntArray$
-  -mboundView0: ScrollView
-  -mboundView1: LinearLayout
-  -mboundView2: TextInputEditText
-  -mboundView3: TextInputEditText
-  -createEventGeneralTaglineandroidTextAttrChanged: InverseBindingListener
-  -mboundView2androidTextAttrChanged: InverseBindingListener
-  -mboundView3androidTextAttrChanged: InverseBindingListener
-  -mDirtyFlags: long
-  +invalidateAll() void
-  +hasPendingBindings() boolean
-  +setVariable(variableId: int, variable: Object) boolean
-  +setViewModel(ViewModel: EventGeneralViewModel) void
-  #onFieldChange(localFieldId: int, object: Object, fieldId: int) boolean
-  -onChangeViewModelTitle(ViewModelTitle: MutableLiveData, fieldId: int) boolean
-  -onChangeViewModelDescription(ViewModelDescription: MutableLiveData, fieldId: int) boolean
-  -onChangeViewModelTagline(ViewModelTagline: MutableLiveData, fieldId: int) boolean
-  #executeBindings() void
-}
-class ImageAdapter.ItemClickListener {
-  +onClick(position: int)* void
-}
-<<interface>> ImageAdapter.ItemClickListener
-class ProfileRepository {
-  -TAG: String$
-  -db: FirebaseFirestore
-  +readProfile(uid: String, callback: ProfileRepository.ReadCallback) void
-  +writeProfile(profile: ProfileModel, callback: ProfileRepository.WriteCallback) void
-  +deleteAccount(user: FirebaseUser, profile: ProfileModel, callback: ProfileRepository.WriteCallback) void
-  +addEventIdToWaitlist(uid: String, eventId: String, callback: ProfileRepository.WriteCallback) void
-  +addEventIdToMyEvent(uid: String, eventId: String, callback: ProfileRepository.WriteCallback) void
-  +updateLastLogin(uid: String) void
-  +updateUserProfileLocation(uid: String, location: GeoPoint) void
-  +updateUserInvitedList(uid: String, eventId: String) void
-}
-class NotificationEmptyStateBinding {
-  -rootView: FrameLayout
-  +getRoot() FrameLayout
-  +inflate(inflater: LayoutInflater)$ NotificationEmptyStateBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ NotificationEmptyStateBinding
-  +bind(rootView: View)$ NotificationEmptyStateBinding
-  +getRoot() View
-}
-class CategoryChipBinding {
-  -rootView: Chip
-  +getRoot() Chip
-  +inflate(inflater: LayoutInflater)$ CategoryChipBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ CategoryChipBinding
-  +bind(rootView: View)$ CategoryChipBinding
-  +getRoot() View
-}
-class EventRepository.CancelledLocationsCallback {
-  +onCancelledLocationsFetched(locations: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.CancelledLocationsCallback
-class NotificationAdapter.EmptyViewHolder
-class ProfileRepository.WriteCallback {
-  +onSuccess()* void
-  +onError(e: Exception)* void
-}
-<<interface>> ProfileRepository.WriteCallback
-class InputFragment {
-  +valid(inputFragment: InputFragment)* boolean
-  +extract(builder: Event.Builder)* Event.Builder
-}
-<<interface>> InputFragment
 class NotificationAdapter {
   -VIEW_TYPE_NOTIFICATION: int$
   -VIEW_TYPE_SEPARATOR: int$
@@ -258,12 +52,40 @@ class NotificationAdapter {
   +getItemCount() int
   +getLastClickedPosition() int
 }
-class RadarDefaultViewFragment {
-  -radarView: RadarView
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  +onDestroyView() void
+class FilterModel.EventFilter {
+  +filter(event: Event)* boolean
+  +getFilterName()* String
+  #getFilterCategory() String
 }
+<<abstract>> FilterModel.EventFilter
+class ProfileRepository.ReadCallback {
+  +onProfileLoaded(profile: ProfileModel)* void
+  +onError(e: Exception)* void
+}
+<<interface>> ProfileRepository.ReadCallback
+class ProfileViewModel {
+  -TAG: String$
+  -db: FirebaseFirestore
+  -auth: FirebaseAuth
+  -profileRepository: ProfileRepository
+  -profileListenerRegistration: ListenerRegistration
+  -profileLiveData: MutableLiveData
+  -deleteSuccess: MutableLiveData
+  +getProfileLiveData() LiveData
+  +getDeleteSuccess() LiveData
+  +setUserIdForProfileListener(uid: String) void
+  +deleteProfile(profile: ProfileModel) void
+  +updateProfile(profile: ProfileModel) void
+  +getProfile(uid: String) void
+  +updateLastLogin(uid: String) void
+  #onCleared() void
+}
+class EventRepository.WaitlistSizeListener {
+  +onSizeReceived(size: int)* void
+  +onWaitlistEntrantsFetched(userIds: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.WaitlistSizeListener
 class FragmentFilterEventsBinding {
   -rootView: ConstraintLayout
   +buttonsLayout: LinearLayout
@@ -280,27 +102,41 @@ class FragmentFilterEventsBinding {
   +bind(rootView: View)$ FragmentFilterEventsBinding
   +getRoot() View
 }
-class FilterModel {
-  -filters: ArrayList
-  +getFilters() Stream
-  +addFilter(eventFilter: FilterModel.EventFilter) int
-  +removeFilterByName(filterName: String) void
-  +removeFilterById(filterId: int) void
-  +removeFiltersByCategory(category: String) void
-  +clearFilters() void
-  +filter(events: Stream) Stream
+class CancelEntrantFragmentBinding {
+  -rootView: MaterialCardView
+  +confirmCancelMessage: TextView
+  +confirmCancelTitle: TextView
+  +dialogButtonNegative: Button
+  +dialogButtonPositive: Button
+  +getRoot() MaterialCardView
+  +inflate(inflater: LayoutInflater)$ CancelEntrantFragmentBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ CancelEntrantFragmentBinding
+  +bind(rootView: View)$ CancelEntrantFragmentBinding
+  +getRoot() View
 }
-class EventHistoryAdapter {
-  ~context: Context
-  ~eventList: List
-  -currentUserProfile: ProfileModel
-  -onEventListener: EventHistoryAdapter.OnEventListener
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) EventHistoryAdapter.MyViewHolder
-  +onBindViewHolder(holder: EventHistoryAdapter.MyViewHolder, position: int) void
-  +getItemCount() int
-  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
+class CategoryChipBinding {
+  -rootView: Chip
+  +getRoot() Chip
+  +inflate(inflater: LayoutInflater)$ CategoryChipBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ CategoryChipBinding
+  +bind(rootView: View)$ CategoryChipBinding
+  +getRoot() View
 }
+class EventRepository.AttendingEntrantsCallback {
+  +AttendingEntrantsFetched(userIds: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.AttendingEntrantsCallback
+class EventRepository.UserLocationFromSelectedCallback {
+  +onLocationFetched(location: GeoPoint)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.UserLocationFromSelectedCallback
+class EventRepository.WaitlistLocationsCallback {
+  +onWaitlistLocationsFetched(locations: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.WaitlistLocationsCallback
 class NotificationListBinding {
   -rootView: ConstraintLayout
   +backArrow: Button
@@ -314,248 +150,215 @@ class NotificationListBinding {
   +bind(rootView: View)$ NotificationListBinding
   +getRoot() View
 }
-class EventRepository.InvitedLocationsCallback {
-  +onInvitedLocationsFetched(locations: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.InvitedLocationsCallback
-class AdminRepository {
-  -db: FirebaseFirestore
-  +getAllUsers(listener: AdminRepository.OnCompleteListener) void
-  +deleteUser(profile: ProfileModel, callback: AdminRepository.DeleteUserCallback) void
-  +removeUserFromAllEvents(uid: String, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
-  +updateUserRole(profile: ProfileModel, role: ProfileModel.UserRole, callback: AdminRepository.updateCallback) void
-  +deleteEvent(eventId: String, callback: AdminRepository.DeleteEventCallback) void
-  -deleteEventSubcollections(eventId: String, onSuccess: Runnable, onError: AdminRepository.OnErrorCallback) void
-  -removeEventFromAllUsers(eventId: String, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
-  -removeNotificationsAboutEvent(eventId: String, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
-  -deleteUserEvents(uid: String, eventIds: ArrayList, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
-  -sendRoleChangeNotification(userId: String, newRole: ProfileModel.UserRole) void
-  -sendEventDeletedNotification(eventId: String, eventTitle: String) void
-  -sendNotificationToUsers(eventId: String, eventTitle: String, userIds: ArrayList) void
-  +cleanupNotifications() void
-}
-class EventHistoryItemBinding {
-  -rootView: CardView
-  +dateText: TextView
-  +eventBackgroundImage: ImageView
-  +eventStatusText: TextView
-  +eventTaglineText: TextView
-  +eventTitleText: TextView
-  +scrim: View
-  +getRoot() CardView
-  +inflate(inflater: LayoutInflater)$ EventHistoryItemBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ EventHistoryItemBinding
-  +bind(rootView: View)$ EventHistoryItemBinding
+class NotificationSeparatorBinding {
+  -rootView: LinearLayout
+  +separatorText: TextView
+  +getRoot() LinearLayout
+  +inflate(inflater: LayoutInflater)$ NotificationSeparatorBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ NotificationSeparatorBinding
+  +bind(rootView: View)$ NotificationSeparatorBinding
   +getRoot() View
 }
-class EventRepository.SingleEventListener {
-  +onEventLoaded(event: Event)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.SingleEventListener
-class RadarView {
-  -gridPaint: Paint
-  -sweepPaint: Paint
-  -rotation: float
-  -matrix: Matrix
-  -height: int
-  -maxRadius: float
-  -isAnimating: boolean
-  -currentAlpha: int
-  -TARGET_ALPHA: int$
-  -FADE_SPEED: int$
-  -RADAR_COLOR: int$
-  -ANIMATION_SPEED: float$
-  -init() void
-  #onSizeChanged(w: int, h: int, oldw: int, oldh: int) void
-  #onDraw(canvas: Canvas) void
-  +startAnimation() void
-  +stopAnimation() void
-}
-class BrowseImageFragment {
-  -binding: FragmentBrowseImagesBinding
-  +TAG: String$
-  -events: List
-  -dialogContextEvent: Event
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  +startDeleteDialog(position: int) void
-  +onClick(dialog: DialogInterface, which: int) void
-}
-class ActivityMainBinding {
-  -rootView: ConstraintLayout
-  +main: ConstraintLayout
-  +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ ActivityMainBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ ActivityMainBinding
-  +bind(rootView: View)$ ActivityMainBinding
+class FragmentEntrantsManagementBinding {
+  -rootView: CoordinatorLayout
+  +appBar: AppBarLayout
+  +attendingActions: LinearLayout
+  +attendingSendNotificationButton: Button
+  +backButton: MaterialButton
+  +bottomActionBarContainer: FrameLayout
+  +bottomSheet: MaterialCardView
+  +cancelNotificationButton: Button
+  +cancelledActions: LinearLayout
+  +cancelledSendNotificationButton: Button
+  +dialogScrim: View
+  +dragHandle: BottomSheetDragHandleView
+  +entrantsFilterTabs: TabLayout
+  +entrantsList: ListView
+  +entrantsTitle: TextView
+  +exportCsvButton: Button
+  +invitedActions: LinearLayout
+  +invitedCancelButton: Button
+  +invitedSendNotificationButton: Button
+  +notificationBodyInput: EditText
+  +notificationTitleInput: EditText
+  +sendButton: Button
+  +sendNotificationDialog: MaterialCardView
+  +waitlistActions: LinearLayout
+  +waitlistSendNotificationButton: Button
+  +getRoot() CoordinatorLayout
+  +inflate(inflater: LayoutInflater)$ FragmentEntrantsManagementBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ FragmentEntrantsManagementBinding
+  +bind(rootView: View)$ FragmentEntrantsManagementBinding
   +getRoot() View
 }
-class CancelEntrantFragmentBinding {
+class CsvExportBinding {
   -rootView: MaterialCardView
-  +confirmCancelMessage: TextView
-  +confirmCancelTitle: TextView
-  +dialogButtonNegative: Button
-  +dialogButtonPositive: Button
+  +csvCreatedMessage: TextView
+  +csvCreatedTitle: TextView
+  +dialogButtonCancel: Button
+  +dialogButtonDownload: Button
   +getRoot() MaterialCardView
-  +inflate(inflater: LayoutInflater)$ CancelEntrantFragmentBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ CancelEntrantFragmentBinding
-  +bind(rootView: View)$ CancelEntrantFragmentBinding
+  +inflate(inflater: LayoutInflater)$ CsvExportBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ CsvExportBinding
+  +bind(rootView: View)$ CsvExportBinding
   +getRoot() View
 }
-class ProfileModel {
-  -uid: String
-  -name: String
-  -phoneNumber: String
-  -email: String
-  -lastLogin: Timestamp
-  -notificationsEnabled: Boolean
-  -geolocationEnabled: Boolean
-  -onWaitlistEventIds: ArrayList
-  -onMyEventIds: ArrayList
-  -onInvitedEventIds: ArrayList
-  -role: String
-  -attendingEventIds: ArrayList
-  -cancelledEventIds: ArrayList
-  -lastKnownLocation: GeoPoint
-  +getLastKnownLocation() GeoPoint
-  +setLastKnownLocation(lastKnownLocation: GeoPoint) void
-  +getOnInvitedEventIds() ArrayList
-  +setOnInvitedEventIds(onInvitedEventIds: ArrayList) void
-  +addOnInvitedEventId(eventId: String) void
-  +getAttendingEventIds() ArrayList
-  +setAttendingEventIds(attendingEventIds: ArrayList) void
-  +addAttendingEventId(eventId: String) void
-  +removeInvitedEventId(eventId: String) void
-  +getCancelledEventIds() ArrayList
-  +setCancelledEventIds(cancelledEventIds: ArrayList) void
-  +addCancelledEventId(eventId: String) void
-  +getRole() ProfileModel.UserRole
-  +setRole(role: ProfileModel.UserRole) void
-  +getUid() String
-  +setUid(uid: String) void
-  +getName() String
-  +setName(name: String) void
-  +getEmail() String
-  +setEmail(email: String) void
-  +getPhoneNumber() String
-  +setPhoneNumber(phoneNumber: String) void
-  +getLastLogin() Timestamp
-  +setLastLogin(lastLogin: Timestamp) void
-  +isGeolocationEnabled() Boolean
-  +setGeolocationEnabled(geolocationEnabled: Boolean) void
-  +isNotificationsEnabled() Boolean
-  +setNotificationsEnabled(notificationsEnabled: Boolean) void
-  +getOnWaitlistEventIds() ArrayList
-  +getOnMyEventIds() ArrayList
-  +setOnMyEventIds(onMyEventIds: ArrayList) void
-  +setOnWaitlistEventIds(onWaitlistEventIds: ArrayList) void
-  +addOnWaitlistEventId(eventId: String) void
-  +addOnMyEventId(eventId: String) void
-  +removeOnWaitlistEventId(eventId: String) void
-  +removeOnMyEventId(eventId: String) void
-  +clearOnWaitlistEventIds() void
+class EventHistoryAdapter.OnEventListener {
+  +onEventClick(position: int, itemView: View)* void
 }
-class EventAdapter.MyViewHolder {
-  ~eventImage: ImageView
-  ~eventTitle: TextView
-  ~tagline: TextView
-  ~date: TextView
-  ~onEventListener: EventAdapter.OnEventListener
-  +onClick(v: View) void
+<<interface>> EventHistoryAdapter.OnEventListener
+class FragmentProfileBinding {
+  -rootView: ConstraintLayout
+  +accountSettingsButton: ImageButton
+  +appCriteriaButton: MaterialButton
+  +myEventRecyclerView: RecyclerView
+  +myEventsFilterButton: MaterialButton
+  +myHistoryFilterButton: MaterialButton
+  +profileImage: ImageView
+  +profileName: TextView
+  +profileToggleGroup: MaterialButtonToggleGroup
+  +rellyleyyel: RelativeLayout
+  +getRoot() ConstraintLayout
+  +inflate(inflater: LayoutInflater)$ FragmentProfileBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ FragmentProfileBinding
+  +bind(rootView: View)$ FragmentProfileBinding
+  +getRoot() View
 }
-class NotificationAdapter.NotificationViewHolder {
-  ~eventImage: ImageView
-  ~eventTitle: TextView
-  ~notificationType: TextView
-  ~unreadIndicator: View
-}
-class ViewInputEventLotteryBindingImpl {
+class ViewInputEventGeneralBindingImpl {
   -sIncludes: ViewDataBinding.IncludedLayouts$
   -sViewsWithIds: SparseIntArray$
   -mboundView0: ScrollView
-  -inputEventLotteryIncludeLocationRequirementandroidCheckedAttrChanged: InverseBindingListener
+  -mboundView1: LinearLayout
+  -mboundView2: TextInputEditText
+  -mboundView3: TextInputEditText
+  -createEventGeneralTaglineandroidTextAttrChanged: InverseBindingListener
+  -mboundView2androidTextAttrChanged: InverseBindingListener
+  -mboundView3androidTextAttrChanged: InverseBindingListener
   -mDirtyFlags: long
   +invalidateAll() void
   +hasPendingBindings() boolean
   +setVariable(variableId: int, variable: Object) boolean
-  +setViewModel(ViewModel: EventLotteryViewModel) void
+  +setViewModel(ViewModel: EventGeneralViewModel) void
   #onFieldChange(localFieldId: int, object: Object, fieldId: int) boolean
-  -onChangeViewModelEventStartTimeDisplay(ViewModelEventStartTimeDisplay: LiveData, fieldId: int) boolean
-  -onChangeViewModelHasLocationRequirement(ViewModelHasLocationRequirement: MutableLiveData, fieldId: int) boolean
-  -onChangeViewModelFinalAttendeeSelectionDateDisplay(ViewModelFinalAttendeeSelectionDateDisplay: LiveData, fieldId: int) boolean
-  -onChangeViewModelEventDateDisplay(ViewModelEventDateDisplay: LiveData, fieldId: int) boolean
-  -onChangeViewModelEventEndTimeDisplay(ViewModelEventEndTimeDisplay: LiveData, fieldId: int) boolean
-  -onChangeViewModelRegistrationStartDateDisplay(ViewModelRegistrationStartDateDisplay: LiveData, fieldId: int) boolean
-  -onChangeViewModelInitialSelectionStartDateDisplay(ViewModelInitialSelectionStartDateDisplay: LiveData, fieldId: int) boolean
+  -onChangeViewModelTitle(ViewModelTitle: MutableLiveData, fieldId: int) boolean
+  -onChangeViewModelDescription(ViewModelDescription: MutableLiveData, fieldId: int) boolean
+  -onChangeViewModelTagline(ViewModelTagline: MutableLiveData, fieldId: int) boolean
   #executeBindings() void
 }
+class FilterModel {
+  -filters: ArrayList
+  +getFilters() Stream
+  +addFilter(eventFilter: FilterModel.EventFilter) int
+  +removeFilterByName(filterName: String) void
+  +removeFilterById(filterId: int) void
+  +removeFiltersByCategory(category: String) void
+  +clearFilters() void
+  +filter(events: Stream) Stream
+}
+class LoadingManager {
+  -overlayView: View
+  -loadingText: TextView
+  -radarView: RadarView
+  +show(message: String) void
+  +hide() void
+}
+class LoginMainBinding {
+  -rootView: ConstraintLayout
+  +buttonCriteria: Button
+  +buttonStartScanning: Button
+  +imageView: ImageView
+  +loadingOverlayInclude: LayoutLoadingRadarBinding
+  +getRoot() ConstraintLayout
+  +inflate(inflater: LayoutInflater)$ LoginMainBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ LoginMainBinding
+  +bind(rootView: View)$ LoginMainBinding
+  +getRoot() View
+}
+class NotificationAdapter.SeparatorViewHolder {
+  ~separatorText: TextView
+}
+class FilterEventsFragment {
+  +TAG: String$
+  -filterModel: FilterModel
+  -chipGroup: ChipGroup
+  -uiState: FilterEventsFragment.FilterEventsFragmentState
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+}
+class AdminRepository.DeleteUserCallback {
+  +onSuccess()* void
+  +onError(e: Exception)* void
+}
+<<interface>> AdminRepository.DeleteUserCallback
+class LayoutLoadingRadarBinding {
+  -rootView: ConstraintLayout
+  +loadingOverlayContainer: ConstraintLayout
+  +loadingText: TextView
+  +radarView: RadarView
+  +getRoot() ConstraintLayout
+  +inflate(inflater: LayoutInflater)$ LayoutLoadingRadarBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ LayoutLoadingRadarBinding
+  +bind(rootView: View)$ LayoutLoadingRadarBinding
+  +getRoot() View
+}
+class ProfileRepository {
+  -TAG: String$
+  -db: FirebaseFirestore
+  +readProfile(uid: String, callback: ProfileRepository.ReadCallback) void
+  +writeProfile(profile: ProfileModel, callback: ProfileRepository.WriteCallback) void
+  +deleteAccount(user: FirebaseUser, profile: ProfileModel, callback: ProfileRepository.WriteCallback) void
+  +addEventIdToWaitlist(uid: String, eventId: String, callback: ProfileRepository.WriteCallback) void
+  +addEventIdToMyEvent(uid: String, eventId: String, callback: ProfileRepository.WriteCallback) void
+  +updateLastLogin(uid: String) void
+  +updateUserProfileLocation(uid: String, location: GeoPoint) void
+  +updateUserInvitedList(uid: String, eventId: String) void
+}
+class Section {
+  GENERAL
+  LOTTERY
+  firstSection
+  lastSection
+  -VALUES: Section[]$
+  +values()$ Section[]
+  +valueOf(name: String)$ Section
+  +getTitle() String
+  +isGeneralValid(title: String, description: String) boolean
+  +isDatetimeValid(eventDate: Date, eventStartTime: Time, eventEndTime: Time) boolean
+  -values()$ Section[]
+}
+<<enumeration>> Section
+class NotificationEmptyStateBinding {
+  -rootView: FrameLayout
+  +getRoot() FrameLayout
+  +inflate(inflater: LayoutInflater)$ NotificationEmptyStateBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ NotificationEmptyStateBinding
+  +bind(rootView: View)$ NotificationEmptyStateBinding
+  +getRoot() View
+}
+class RadarDefaultViewFragment {
+  -radarView: RadarView
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  +onDestroyView() void
+}
+class AdminRepository.DeleteEventCallback {
+  +onSuccess()* void
+  +onError(e: Exception)* void
+}
+<<interface>> AdminRepository.DeleteEventCallback
 class AdminRepository.updateCallback {
   +onSuccess()* void
   +onError(e: Exception)* void
 }
 <<interface>> AdminRepository.updateCallback
-class EventRepository.WaitlistSizeListener {
-  +onSizeReceived(size: int)* void
-  +onWaitlistEntrantsFetched(userIds: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.WaitlistSizeListener
-class FragmentAccountSettingsBinding {
-  -rootView: ScrollView
-  +adminButton: MaterialButton
-  +backButton: MaterialButton
-  +deleteButton: MaterialButton
-  +emailField: TextInputEditText
-  +geolocationSettings: TextView
-  +geolocationSwitch: MaterialSwitch
-  +notificationSettings: TextView
-  +notificationSwitch: MaterialSwitch
-  +personalInformation: TextView
-  +phoneField: TextInputEditText
-  +profileName: TextView
-  +saveButton: MaterialButton
-  +usernameField: TextInputEditText
-  +getRoot() ScrollView
-  +inflate(inflater: LayoutInflater)$ FragmentAccountSettingsBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ FragmentAccountSettingsBinding
-  +bind(rootView: View)$ FragmentAccountSettingsBinding
-  +getRoot() View
-}
-class RadarDefaultViewBinding {
-  -rootView: ConstraintLayout
-  +radarAnimationView: RadarView
-  +staticLogo: ImageView
-  +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ RadarDefaultViewBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ RadarDefaultViewBinding
-  +bind(rootView: View)$ RadarDefaultViewBinding
-  +getRoot() View
-}
-class BottomSheetProvider {
-  +openCalendarBottomSheet(sink: MutableLiveData, view: View)* void
-  +openTimeBottomSheet(sink: MutableLiveData, view: View)* void
-}
-<<interface>> BottomSheetProvider
-class Time {
-  -hour: int
-  -minute: int
-  +getHour() int
-  +setHour(hour: int) void
-  +getMinute() int
-  +setMinute(minute: int) void
-  +toString() String
-  +compareTo(o: Time) int
-  +lessThan(o: Time) boolean
-  +compareTo(o: Object) int
-}
-class ImageAdapter.ViewHolder {
-  -imageView: ImageView
-  -adapter: ImageAdapter
-  +getImageView() ImageView
+class EventHistoryAdapter.MyViewHolder {
+  ~eventImage: ImageView
+  ~eventTitle: TextView
+  ~tagline: TextView
+  ~date: TextView
+  ~status: TextView
+  ~onEventListener: EventHistoryAdapter.OnEventListener
   +onClick(v: View) void
-  +onLongClick(v: View) boolean
 }
 class EventViewFragment {
   +TAG: String$
@@ -583,53 +386,59 @@ class EventViewFragment {
   -isOnWaitlist(profile: ProfileModel) boolean
   -updateEventBannerImage(uri: Uri) void
 }
-class AdminRepository.DeleteEventCallback {
-  +onSuccess()* void
-  +onError(e: Exception)* void
+class QRDialog {
+  +TAG: String$
+  -bitmap: Bitmap
+  -drawable: BitmapDrawable
+  -link: String
+  +onCreateDialog(savedInstanceState: Bundle) Dialog
+  -buttonClick(dialog: DialogInterface, which: int) void
+  -shareQrCode() void
 }
-<<interface>> AdminRepository.DeleteEventCallback
-class EventRepository.WaitlistEntrantsCallback {
-  +onWaitlistEntrantsFetched(userIds: List)* void
-  +onError(e: Exception)* void
+class AccountSettingsFragment {
+  -backButton: MaterialButton
+  -saveButton: MaterialButton
+  -deleteButton: MaterialButton
+  -adminButton: MaterialButton
+  -usernameField: TextInputEditText
+  -emailField: TextInputEditText
+  -phoneNumberField: TextInputEditText
+  -notificationsEnabled: MaterialSwitch
+  -geolocationEnabled: MaterialSwitch
+  -profileViewModel: ProfileViewModel
+  -adminModeManager: AdminModeManager
+  -uid: String
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +confirmAccountDelete() void
 }
-<<interface>> EventRepository.WaitlistEntrantsCallback
-class FragmentUserBinding {
+class ImageAdapter.ItemLongClickListener {
+  +onItemLongClick(position: int)* void
+}
+<<interface>> ImageAdapter.ItemLongClickListener
+class EventViewBinding {
   -rootView: ConstraintLayout
   +backButton: MaterialButton
   +deleteButton: MaterialButton
-  +myEventRecyclerView: RecyclerView
-  +myEventsFilterButton: MaterialButton
-  +myHistoryFilterButton: MaterialButton
-  +profileEmail: TextView
-  +profileImage: ImageView
-  +profileName: TextView
-  +profilePhone: TextView
-  +profileToggleGroup: MaterialButtonToggleGroup
-  +rellyleyyel: RelativeLayout
-  +roleDropdown: AutoCompleteTextView
-  +roleDropdownLayout: TextInputLayout
+  +detailsContainer: LinearLayout
+  +eventDate: TextView
+  +eventDesc: TextView
+  +eventImage: ImageView
+  +eventLocationDetails: TextView
+  +eventLocationName: TextView
+  +eventTitle: TextView
+  +joinAndLeaveWaitlistButton: Button
+  +locationContainer: LinearLayout
+  +manageEntrants: Button
+  +nestedScrollView: NestedScrollView
+  +shareButton: MaterialButton
+  +statusBarImage: ImageView
+  +waitlistSize: TextView
   +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ FragmentUserBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ FragmentUserBinding
-  +bind(rootView: View)$ FragmentUserBinding
+  +inflate(inflater: LayoutInflater)$ EventViewBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ EventViewBinding
+  +bind(rootView: View)$ EventViewBinding
   +getRoot() View
 }
-class DrawReplacementFragmentBinding {
-  -rootView: MaterialCardView
-  +dialogButtonNegative: Button
-  +dialogButtonPositive: Button
-  +drawReplacementTitle: TextView
-  +replacementMessage: TextView
-  +getRoot() MaterialCardView
-  +inflate(inflater: LayoutInflater)$ DrawReplacementFragmentBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ DrawReplacementFragmentBinding
-  +bind(rootView: View)$ DrawReplacementFragmentBinding
-  +getRoot() View
-}
-class NotificationAdapter.OnItemClickListener {
-  +onItemClick(position: int)* void
-}
-<<interface>> NotificationAdapter.OnItemClickListener
 class OrganizerEntrantsFragment {
   -ARG_EVENT: String$
   -TAG: String$
@@ -679,58 +488,182 @@ class OrganizerEntrantsFragment {
   -getGroupFieldForCurrentTab() String
   -getGroupForCurrentTab() String
 }
-class CsvUtils {
-  +exportToCsv(context: Context, entrantNames: List, filename: String)$ void
-  -shareFile(context: Context, file: File)$ void
+class EventGeneralViewModel {
+  -eventGeneralFragment: EventGeneralFragment
+  +title: MutableLiveData
+  +description: MutableLiveData
+  +tagline: MutableLiveData
+  +image: MutableLiveData
+  +locationLatitude: MutableLiveData
+  +locationLongitude: MutableLiveData
+  +locationName: MutableLiveData
+  +categories: MutableLiveData
 }
-class LoginCriteriaBinding {
+class EventListBinding {
   -rootView: ConstraintLayout
-  +buttonBack: ImageButton
-  +imageView2: ImageView
-  +textView: TextView
-  +textView2: TextView
+  +attendingFilterButton: MaterialButton
+  +btnNotification: Button
+  +buttonFilter: Button
+  +categoryChipGroupEventList: CategoryChipGroupBinding
+  +chipScrollView: HorizontalScrollView
+  +discoverFilterButton: MaterialButton
+  +eventListRecyclerView: RecyclerView
+  +linearLayout: LinearLayout
+  +notificationBadge: TextView
+  +toggleGroup: MaterialButtonToggleGroup
+  +waitlistFilterButton: MaterialButton
   +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ LoginCriteriaBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ LoginCriteriaBinding
-  +bind(rootView: View)$ LoginCriteriaBinding
+  +inflate(inflater: LayoutInflater)$ EventListBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ EventListBinding
+  +bind(rootView: View)$ EventListBinding
   +getRoot() View
 }
-class LayoutLoadingRadarBinding {
-  -rootView: ConstraintLayout
-  +loadingOverlayContainer: ConstraintLayout
-  +loadingText: TextView
-  +radarView: RadarView
-  +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ LayoutLoadingRadarBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ LayoutLoadingRadarBinding
-  +bind(rootView: View)$ LayoutLoadingRadarBinding
+class DataBinderMapperImpl.InnerLayoutIdLookup {
+  ~sKeys: HashMap$
+}
+class EventAdapter.MyViewHolder {
+  ~eventImage: ImageView
+  ~eventTitle: TextView
+  ~tagline: TextView
+  ~date: TextView
+  ~onEventListener: EventAdapter.OnEventListener
+  +onClick(v: View) void
+}
+class Event.Builder {
+  -eventGeneralFragment: EventGeneralFragment
+  -eventLotteryFragment: EventLotteryFragment
+  -event: Event
+  +title(title: String) Event.Builder
+  +description(description: String) Event.Builder
+  +tagline(tagline: String) Event.Builder
+  +categories(categories: List) Event.Builder
+  +bannerImage(bitmap: Bitmap) Event.Builder
+  +waitlistCapacity(capacity: Optional) Event.Builder
+  +eventCapacity(capacity: int) Event.Builder
+  +eventStartDate(date: Date) Event.Builder
+  +eventEndDate(date: Date) Event.Builder
+  +eventStartTime(time: Time) Event.Builder
+  +eventEndTime(time: Time) Event.Builder
+  +registrationStartDate(date: Date) Event.Builder
+  +initialSelectionStartDate(date: Date) Event.Builder
+  +finalSelectionDate(date: Date) Event.Builder
+  +location(geoPoint: GeoPoint, name: String) Event.Builder
+  +requireLocation(require: boolean) Event.Builder
+  +build() Event
+}
+class EventHistoryItemBinding {
+  -rootView: CardView
+  +dateText: TextView
+  +eventBackgroundImage: ImageView
+  +eventStatusText: TextView
+  +eventTaglineText: TextView
+  +eventTitleText: TextView
+  +scrim: View
+  +getRoot() CardView
+  +inflate(inflater: LayoutInflater)$ EventHistoryItemBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ EventHistoryItemBinding
+  +bind(rootView: View)$ EventHistoryItemBinding
   +getRoot() View
 }
-class BrowseUsersFragment {
-  -usersListView: ListView
-  -adapter: UsersListAdapter
-  -users: List
-  -adminRepository: AdminRepository
+class DataBindingTriggerClass
+class EventListFragment {
+  -ARG_EVENT: String$
+  -TAG: String$
+  -eventRecyclerView: RecyclerView
+  -adapter: EventAdapter
+  -displayedEvents: List
+  -allEvents: List
+  -eventRepository: EventRepository
+  -profileViewModel: ProfileViewModel
+  -currentUserProfile: ProfileModel
+  -notificationButton: Button
+  -toggleGroup: MaterialButtonToggleGroup
+  -notificationBadge: TextView
+  -notificationRepository: NotificationRepository
+  -filterButton: Button
+  -chipGroup: ChipGroup
+  -filterModel: FilterModel
+  +newInstance(event: Event)$ EventListFragment
   +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +removeActiveFilter(group: ChipGroup, selected: List) void
+  +showActiveFilter(filter: FilterModel.EventFilter) void
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -observeEvents() void
+  -observeUserProfile() void
+  -updateNotificationButtonUI(profile: ProfileModel) void
+  -observeUnreadNotifications() void
+  -setupToggleListener() void
+  -filterAndDisplayEvents() void
+  +onEventClick(position: int, itemView: View) void
+  +onResume() void
 }
-class EventRepository.UserLocationFromInvitedCallback {
-  +onLocationFetched(location: GeoPoint)* void
+class EventLotteryFragment {
+  -TAG: String$
+  -binding: ViewInputEventLotteryBinding
+  -viewModel: EventLotteryViewModel
+  -bottomSheetProvider: BottomSheetProvider
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -setupDateTimePickers() void
+  -setupInputListeners() void
+  +valid(inputFragment: InputFragment) boolean
+  +extract(builder: Event.Builder) Event.Builder
+  +onDestroyView() void
+}
+class ImageAdapter {
+  ~images: List
+  -clickListeners: ArrayList
+  -longClickListeners: ArrayList
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) ImageAdapter.ViewHolder
+  +onBindViewHolder(holder: ImageAdapter.ViewHolder, position: int) void
+  +addOnItemClickListener(clickListener: ImageAdapter.ItemClickListener) void
+  +addOnItemLongClickListener(longClickListener: ImageAdapter.ItemLongClickListener) void
+  +getItemCount() int
+  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
+}
+class ProfileFragment {
+  -accountSettingsButton: ImageButton
+  -criteriaButton: MaterialButton
+  -profileName: TextView
+  -profileViewModel: ProfileViewModel
+  -currentUserProfile: ProfileModel
+  -myEventRecyclerView: RecyclerView
+  -adapter: EventAdapter
+  -historyAdapter: EventHistoryAdapter
+  -toggleGroup: MaterialButtonToggleGroup
+  -allEvents: List
+  -displayedEvents: List
+  -eventRepository: EventRepository
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -setupToggleListener() void
+  -observeUserProfile() void
+  -observeEvents() void
+  -filterAndDisplayEvents() void
+  +onEventClick(position: int, itemView: View) void
+  +onResume() void
+}
+class FragmentBrowseUsersBinding {
+  -rootView: ConstraintLayout
+  +browseUsersTitle: TextView
+  +usersListView: ListView
+  +getRoot() ConstraintLayout
+  +inflate(inflater: LayoutInflater)$ FragmentBrowseUsersBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ FragmentBrowseUsersBinding
+  +bind(rootView: View)$ FragmentBrowseUsersBinding
+  +getRoot() View
+}
+class BottomSheetProvider {
+  +openCalendarBottomSheet(sink: MutableLiveData, view: View)* void
+  +openTimeBottomSheet(sink: MutableLiveData, view: View)* void
+}
+<<interface>> BottomSheetProvider
+class EventRepository.CancelledLocationsCallback {
+  +onCancelledLocationsFetched(locations: List)* void
   +onError(e: Exception)* void
 }
-<<interface>> EventRepository.UserLocationFromInvitedCallback
-class UsersListAdapter {
-  -context: Context
-  -users: List
-  +getView(position: int, convertView: View, parent: ViewGroup) View
-}
-class EventRepository.UserLocationCallback {
-  +onLocationFetched(location: GeoPoint)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.UserLocationCallback
-class NotificationAdapter.SeparatorViewHolder {
-  ~separatorText: TextView
-}
+<<interface>> EventRepository.CancelledLocationsCallback
 class Event {
   +allEventCategories: List$
   -eventId: String
@@ -811,29 +744,11 @@ class Event {
   +getEventAttendingIds() ArrayList
   +getEventCancelledIds() ArrayList
 }
-class DataBinderMapperImpl.InnerLayoutIdLookup {
-  ~sKeys: HashMap$
-}
-class ActivityCreateEventBindingImpl {
-  -sIncludes: ViewDataBinding.IncludedLayouts$
-  -sViewsWithIds: SparseIntArray$
-  -mboundView0: ConstraintLayout
-  -mDirtyFlags: long
-  +invalidateAll() void
-  +hasPendingBindings() boolean
-  +setVariable(variableId: int, variable: Object) boolean
-  #onFieldChange(localFieldId: int, object: Object, fieldId: int) boolean
-  #executeBindings() void
-}
-class EventAdapter.OnEventListener {
-  +onEventClick(position: int, itemView: View)* void
-}
-<<interface>> EventAdapter.OnEventListener
-class EventRepository.AttendingEntrantsCallback {
-  +AttendingEntrantsFetched(userIds: List)* void
+class EventRepository.UserLocationFromInvitedCallback {
+  +onLocationFetched(location: GeoPoint)* void
   +onError(e: Exception)* void
 }
-<<interface>> EventRepository.AttendingEntrantsCallback
+<<interface>> EventRepository.UserLocationFromInvitedCallback
 class ProfileModel.UserRole {
   ENTRANT
   ORGANIZER
@@ -844,164 +759,6 @@ class ProfileModel.UserRole {
   -values()$ ProfileModel.UserRole[]
 }
 <<enumeration>> ProfileModel.UserRole
-class LoginCriteriaFragment {
-  -button_back: ImageButton
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-}
-class EventRepository.UserLocationFromSelectedCallback {
-  +onLocationFetched(location: GeoPoint)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.UserLocationFromSelectedCallback
-class CategoryChipGroupBinding {
-  -rootView: ChipGroup
-  +getRoot() ChipGroup
-  +inflate(inflater: LayoutInflater)$ CategoryChipGroupBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ CategoryChipGroupBinding
-  +bind(rootView: View)$ CategoryChipGroupBinding
-  +getRoot() View
-}
-class AllNotificationsFragment {
-  -notificationRecyclerView: RecyclerView
-  -emptyNotificationsTextView: TextView
-  -backButton: Button
-  -headerTextView: TextView
-  -adapter: NotificationAdapter
-  -notificationRepository: NotificationRepository
-  -adapterObserver: RecyclerView.AdapterDataObserver
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -setupRecyclerView() void
-  -setupClickListeners() void
-  -observeNotifications() void
-  -updateEmptyState() void
-  -updateHeaderCount(count: int) void
-  +onDestroyView() void
-  +onResume() void
-}
-class EventListItemBinding {
-  -rootView: CardView
-  +dateText: TextView
-  +eventBackgroundImage: ImageView
-  +eventTaglineText: TextView
-  +eventTitleText: TextView
-  +scrim: View
-  +getRoot() CardView
-  +inflate(inflater: LayoutInflater)$ EventListItemBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ EventListItemBinding
-  +bind(rootView: View)$ EventListItemBinding
-  +getRoot() View
-}
-class Notification {
-  -eventTitle: String
-  -notificationType: String
-  -eventId: String
-  -image: int
-  -timestamp: Date
-  -notificationId: String
-  -userNotificationId: String
-  -readStatus: boolean
-  +getEventId() String
-  +getEventTitle() String
-  +getNotificationType() String
-  +isReadStatus() boolean
-  +getImage() int
-  +getTimestamp() Date
-  +getNotificationId() String
-  +getUserNotificationId() String
-  +setReadStatus(readStatus: boolean) void
-  +setUserNotificationId(userNotificationId: String) void
-}
-class ProfileViewModel {
-  -TAG: String$
-  -db: FirebaseFirestore
-  -auth: FirebaseAuth
-  -profileRepository: ProfileRepository
-  -profileListenerRegistration: ListenerRegistration
-  -profileLiveData: MutableLiveData
-  -deleteSuccess: MutableLiveData
-  +getProfileLiveData() LiveData
-  +getDeleteSuccess() LiveData
-  +setUserIdForProfileListener(uid: String) void
-  +deleteProfile(profile: ProfileModel) void
-  +updateProfile(profile: ProfileModel) void
-  +getProfile(uid: String) void
-  +updateLastLogin(uid: String) void
-  #onCleared() void
-}
-class UserFragment {
-  -USER_PROFILE: String$
-  -FIRST_ADMIN: String$
-  -userProfile: ProfileModel
-  -adminRepository: AdminRepository
-  -roleDropdown: AutoCompleteTextView
-  -roleDropdownLayout: TextInputLayout
-  -deleteButton: MaterialButton
-  -backButton: MaterialButton
-  -profileName: TextView
-  -profilePhone: TextView
-  -profileEmail: TextView
-  -profileViewModel: ProfileViewModel
-  -currentUserProfile: ProfileModel
-  -myEventRecyclerView: RecyclerView
-  -adapter: EventAdapter
-  -toggleGroup: MaterialButtonToggleGroup
-  -allEvents: List
-  -displayedEvents: List
-  -eventRepository: EventRepository
-  +newInstance(profile: ProfileModel)$ UserFragment
-  +onCreate(savedInstanceState: Bundle) void
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -setupToggleListener() void
-  -observeEvents() void
-  -filterAndDisplayEvents() void
-  +onEventClick(position: int, itemView: View) void
-  +onResume() void
-  +confirmAccountDelete() void
-}
-class DialogQrcodeBinding {
-  -rootView: ConstraintLayout
-  +qrCodeImageView: ImageView
-  +qrShareMessage: MaterialTextView
-  +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ DialogQrcodeBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ DialogQrcodeBinding
-  +bind(rootView: View)$ DialogQrcodeBinding
-  +getRoot() View
-}
-class EventHistoryAdapter.OnEventListener {
-  +onEventClick(position: int, itemView: View)* void
-}
-<<interface>> EventHistoryAdapter.OnEventListener
-class LotteryLogic {
-  -event: Event
-  ~TAG: String
-  ~eventRepository: EventRepository
-  ~notificationRepository: NotificationRepository
-  -profileRepository: ProfileRepository
-  +handleRunLottery(event: Event) void
-  +handleRunLottery(event: Event, sampleNum: Integer) void
-  -moveUserToInvited(userId: String, invitedUsers: List) void
-}
-class QRDialog {
-  +TAG: String$
-  -bitmap: Bitmap
-  -drawable: BitmapDrawable
-  -link: String
-  +onCreateDialog(savedInstanceState: Bundle) Dialog
-  -buttonClick(dialog: DialogInterface, which: int) void
-  -shareQrCode() void
-}
-class EventRepository.SelectedLocationsCallback {
-  +onSelectedLocationsFetched(locations: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.SelectedLocationsCallback
-class AdminRepository.OnCompleteListener {
-  +onComplete(result: Object)* void
-}
-<<interface>> AdminRepository.OnCompleteListener
 class CreateEventActivity {
   +TAG: String$
   ~binding: ActivityCreateEventBinding
@@ -1018,44 +775,150 @@ class CreateEventActivity {
   +openTimeBottomSheet(sink: MutableLiveData, view: View) void
   +onDestroy() void
 }
-class DataBinderMapperImpl.InnerBrLookup {
-  ~sKeys: SparseArray$
+class ActivityCreateEventBinding {
+  +createEventAppBar: AppBarLayout
+  +createEventSubmitButtonToolbar: MaterialButton
+  +createEventTabLayout: TabLayout
+  +createEventToolbar: MaterialToolbar
+  +createEventWizardSectionInputHolder: FragmentContainerView
+  +inflate(inflater: LayoutInflater, root: ViewGroup, attachToRoot: boolean)$ ActivityCreateEventBinding
+  +inflate(inflater: LayoutInflater, root: ViewGroup, attachToRoot: boolean, component: Object)$ ActivityCreateEventBinding
+  +inflate(inflater: LayoutInflater)$ ActivityCreateEventBinding
+  +inflate(inflater: LayoutInflater, component: Object)$ ActivityCreateEventBinding
+  +bind(view: View)$ ActivityCreateEventBinding
+  +bind(view: View, component: Object)$ ActivityCreateEventBinding
 }
-class EventGeneralFragment {
-  -TAG: String$
-  -binding: ViewInputEventGeneralBinding
-  -viewModel: EventGeneralViewModel
-  -pickMedia: ActivityResultLauncher
-  -googleMap: GoogleMap
-  -autocompleteFragment: AutocompleteSupportFragment
-  +onCreate(savedInstanceState: Bundle) void
+<<abstract>> ActivityCreateEventBinding
+class EventNotificationItemBinding {
+  -rootView: CardView
+  +eventBackgroundImage: ImageView
+  +eventTitleText: TextView
+  +scrim: View
+  +unreadIndicator: View
+  +updateDetailsText: TextView
+  +getRoot() CardView
+  +inflate(inflater: LayoutInflater)$ EventNotificationItemBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ EventNotificationItemBinding
+  +bind(rootView: View)$ EventNotificationItemBinding
+  +getRoot() View
+}
+class BR {
+  +_all: int$
+  +viewModel: int$
+}
+class EventRepository.UserLocationFromCancelledCallback {
+  +onLocationFetched(location: GeoPoint)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.UserLocationFromCancelledCallback
+class RadarView {
+  -gridPaint: Paint
+  -sweepPaint: Paint
+  -rotation: float
+  -matrix: Matrix
+  -height: int
+  -maxRadius: float
+  -isAnimating: boolean
+  -currentAlpha: int
+  -TARGET_ALPHA: int$
+  -FADE_SPEED: int$
+  -RADAR_COLOR: int$
+  -ANIMATION_SPEED: float$
+  -init() void
+  #onSizeChanged(w: int, h: int, oldw: int, oldh: int) void
+  #onDraw(canvas: Canvas) void
+  +startAnimation() void
+  +stopAnimation() void
+}
+class ViewInputEventLotteryBinding {
+  +eventDeadlineFinalDecisionDate: TextInputEditText
+  +eventDeadlineRegistrationStartDate: TextInputEditText
+  +eventDeadlineSelectionStartDate: TextInputEditText
+  +inputEventDatetimeDaterangeTextInput: TextInputEditText
+  +inputEventDatetimeDaterangeTextInputLayout: TextInputLayout
+  +inputEventDatetimeEndTextInput: TextInputEditText
+  +inputEventDatetimeEndTextInputLayout: TextInputLayout
+  +inputEventDatetimeStartTextInput: TextInputEditText
+  +inputEventDatetimeStartTextInputLayout: TextInputLayout
+  +inputEventDetailsFinalDecisionStartDate: TextInputLayout
+  +inputEventDetailsRegistrationStartDate: TextInputLayout
+  +inputEventDetailsSelectionStartDate: TextInputLayout
+  +inputEventLotteryEventCapacity: TextInputLayout
+  +inputEventLotteryIncludeLocationRequirement: MaterialCheckBox
+  +inputEventLotteryWaitlistCapacity: TextInputLayout
+  +lotterySectionEventCapacityInput: TextInputEditText
+  +lotterySectionWaitlistCapacityInput: TextInputEditText
+  #mViewModel: EventLotteryViewModel
+  +setViewModel(viewModel: EventLotteryViewModel)* void
+  +getViewModel() EventLotteryViewModel
+  +inflate(inflater: LayoutInflater, root: ViewGroup, attachToRoot: boolean)$ ViewInputEventLotteryBinding
+  +inflate(inflater: LayoutInflater, root: ViewGroup, attachToRoot: boolean, component: Object)$ ViewInputEventLotteryBinding
+  +inflate(inflater: LayoutInflater)$ ViewInputEventLotteryBinding
+  +inflate(inflater: LayoutInflater, component: Object)$ ViewInputEventLotteryBinding
+  +bind(view: View)$ ViewInputEventLotteryBinding
+  +bind(view: View, component: Object)$ ViewInputEventLotteryBinding
+}
+<<abstract>> ViewInputEventLotteryBinding
+class BrowseImageFragment {
+  -binding: FragmentBrowseImagesBinding
+  +TAG: String$
+  -events: List
+  -dialogContextEvent: Event
   +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
   +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -updateMapLocation() void
-  -setupImagePicker() void
-  +valid(inputFragment: InputFragment) boolean
-  +extract(builder: Event.Builder) Event.Builder
-  +onDestroyView() void
-  +onMapReady(googleMap: GoogleMap) void
+  +startDeleteDialog(position: int) void
+  +onClick(dialog: DialogInterface, which: int) void
 }
 class InputValidator {
   +isValidEmail(email: String)$ boolean
   +isValidPhone(phone: String)$ boolean
   +cleanText(field: TextInputEditText)$ String
 }
-class AdminRepository.DeleteUserCallback {
-  +onSuccess()* void
-  +onError(e: Exception)* void
+class AdminRepository.OnCompleteListener {
+  +onComplete(result: Object)* void
 }
-<<interface>> AdminRepository.DeleteUserCallback
-class EventHistoryAdapter.MyViewHolder {
-  ~eventImage: ImageView
-  ~eventTitle: TextView
-  ~tagline: TextView
-  ~date: TextView
-  ~status: TextView
-  ~onEventListener: EventHistoryAdapter.OnEventListener
-  +onClick(v: View) void
+<<interface>> AdminRepository.OnCompleteListener
+class FragmentBrowseImagesBinding {
+  -rootView: ConstraintLayout
+  +fullImageList: RecyclerView
+  +getRoot() ConstraintLayout
+  +inflate(inflater: LayoutInflater)$ FragmentBrowseImagesBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ FragmentBrowseImagesBinding
+  +bind(rootView: View)$ FragmentBrowseImagesBinding
+  +getRoot() View
+}
+class EventHistoryAdapter {
+  ~context: Context
+  ~eventList: List
+  -currentUserProfile: ProfileModel
+  -onEventListener: EventHistoryAdapter.OnEventListener
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) EventHistoryAdapter.MyViewHolder
+  +onBindViewHolder(holder: EventHistoryAdapter.MyViewHolder, position: int) void
+  +getItemCount() int
+  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
+}
+class LoginCriteriaBinding {
+  -rootView: ConstraintLayout
+  +buttonBack: ImageButton
+  +imageView2: ImageView
+  +textView: TextView
+  +textView2: TextView
+  +getRoot() ConstraintLayout
+  +inflate(inflater: LayoutInflater)$ LoginCriteriaBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ LoginCriteriaBinding
+  +bind(rootView: View)$ LoginCriteriaBinding
+  +getRoot() View
+}
+class LotteryLogic {
+  -event: Event
+  ~TAG: String
+  ~eventRepository: EventRepository
+  ~notificationRepository: NotificationRepository
+  -profileRepository: ProfileRepository
+  +handleRunLottery(event: Event) void
+  +handleRunLottery(event: Event, sampleNum: Integer) void
+  -moveUserToInvited(userId: String, invitedUsers: List) void
 }
 class DataBinderMapperImpl {
   -LAYOUT_ACTIVITYCREATEEVENT: int$
@@ -1068,160 +931,14 @@ class DataBinderMapperImpl {
   +convertBrIdToString(localId: int) String
   +collectDependencies() List
 }
-class LoginViewFragment {
-  ~mAuth: FirebaseAuth
-  -button_start_scanning: Button
-  -button_criteria: Button
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-}
-class ViewInputEventGeneralBinding {
-  +autocompleteFragment: FragmentContainerView
-  +createEventGeneralChipGroup: CategoryChipGroupBinding
-  +createEventGeneralTagline: TextInputEditText
-  +inputEventGeneralPickImage: ShapeableImageView
-  +mapFragment: FragmentContainerView
-  #mViewModel: EventGeneralViewModel
-  +setViewModel(viewModel: EventGeneralViewModel)* void
-  +getViewModel() EventGeneralViewModel
-  +inflate(inflater: LayoutInflater, root: ViewGroup, attachToRoot: boolean)$ ViewInputEventGeneralBinding
-  +inflate(inflater: LayoutInflater, root: ViewGroup, attachToRoot: boolean, component: Object)$ ViewInputEventGeneralBinding
-  +inflate(inflater: LayoutInflater)$ ViewInputEventGeneralBinding
-  +inflate(inflater: LayoutInflater, component: Object)$ ViewInputEventGeneralBinding
-  +bind(view: View)$ ViewInputEventGeneralBinding
-  +bind(view: View, component: Object)$ ViewInputEventGeneralBinding
-}
-<<abstract>> ViewInputEventGeneralBinding
-class AdminRepository.OnErrorCallback {
-  +onError(e: Exception)* void
-}
-<<interface>> AdminRepository.OnErrorCallback
-class EventGeneralViewModel {
-  -eventGeneralFragment: EventGeneralFragment
-  +title: MutableLiveData
-  +description: MutableLiveData
-  +tagline: MutableLiveData
-  +image: MutableLiveData
-  +locationLatitude: MutableLiveData
-  +locationLongitude: MutableLiveData
-  +locationName: MutableLiveData
-  +categories: MutableLiveData
-}
-class EventRepository.UserLocationFromCancelledCallback {
-  +onLocationFetched(location: GeoPoint)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.UserLocationFromCancelledCallback
-class FragmentBrowseUsersBinding {
+class DialogQrcodeBinding {
   -rootView: ConstraintLayout
-  +browseUsersTitle: TextView
-  +usersListView: ListView
+  +qrCodeImageView: ImageView
+  +qrShareMessage: MaterialTextView
   +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ FragmentBrowseUsersBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ FragmentBrowseUsersBinding
-  +bind(rootView: View)$ FragmentBrowseUsersBinding
-  +getRoot() View
-}
-class NotificationSeparatorBinding {
-  -rootView: LinearLayout
-  +separatorText: TextView
-  +getRoot() LinearLayout
-  +inflate(inflater: LayoutInflater)$ NotificationSeparatorBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ NotificationSeparatorBinding
-  +bind(rootView: View)$ NotificationSeparatorBinding
-  +getRoot() View
-}
-class AdminModeManager {
-  -PREFS_NAME: String$
-  -KEY_ADMIN_MODE: String$
-  -TAG: String$
-  -instance: AdminModeManager$
-  -prefs: SharedPreferences
-  -adminModeLiveData: MutableLiveData
-  -db: FirebaseFirestore
-  -auth: FirebaseAuth
-  -userDocListener: DocumentReference
-  -navController: NavController
-  -context: Context
-  +getInstance(context: Context)$ AdminModeManager
-  +setNavController(navController: NavController) void
-  +startMonitoringAdminStatus() void
-  +stopMonitoringAdminStatus() void
-  -handleAdminPermissionsRevoked() void
-  +isAdminModeOn() boolean
-  +setAdminModeOn(on: boolean) void
-  +getAdminModeLiveData() LiveData
-}
-class AccountSettingsFragment {
-  -backButton: MaterialButton
-  -saveButton: MaterialButton
-  -deleteButton: MaterialButton
-  -adminButton: MaterialButton
-  -usernameField: TextInputEditText
-  -emailField: TextInputEditText
-  -phoneNumberField: TextInputEditText
-  -notificationsEnabled: MaterialSwitch
-  -geolocationEnabled: MaterialSwitch
-  -profileViewModel: ProfileViewModel
-  -adminModeManager: AdminModeManager
-  -uid: String
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +confirmAccountDelete() void
-}
-class EventViewBinding {
-  -rootView: ConstraintLayout
-  +backButton: MaterialButton
-  +deleteButton: MaterialButton
-  +detailsContainer: LinearLayout
-  +eventDate: TextView
-  +eventDesc: TextView
-  +eventImage: ImageView
-  +eventLocationDetails: TextView
-  +eventLocationName: TextView
-  +eventTitle: TextView
-  +joinAndLeaveWaitlistButton: Button
-  +locationContainer: LinearLayout
-  +manageEntrants: Button
-  +nestedScrollView: NestedScrollView
-  +shareButton: MaterialButton
-  +statusBarImage: ImageView
-  +waitlistSize: TextView
-  +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ EventViewBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ EventViewBinding
-  +bind(rootView: View)$ EventViewBinding
-  +getRoot() View
-}
-class FragmentEntrantsManagementBinding {
-  -rootView: CoordinatorLayout
-  +appBar: AppBarLayout
-  +attendingActions: LinearLayout
-  +attendingSendNotificationButton: Button
-  +backButton: MaterialButton
-  +bottomActionBarContainer: FrameLayout
-  +bottomSheet: MaterialCardView
-  +cancelNotificationButton: Button
-  +cancelledActions: LinearLayout
-  +cancelledSendNotificationButton: Button
-  +dialogScrim: View
-  +dragHandle: BottomSheetDragHandleView
-  +entrantsFilterTabs: TabLayout
-  +entrantsList: ListView
-  +entrantsTitle: TextView
-  +exportCsvButton: Button
-  +invitedActions: LinearLayout
-  +invitedCancelButton: Button
-  +invitedSendNotificationButton: Button
-  +notificationBodyInput: EditText
-  +notificationTitleInput: EditText
-  +sendButton: Button
-  +sendNotificationDialog: MaterialCardView
-  +waitlistActions: LinearLayout
-  +waitlistSendNotificationButton: Button
-  +getRoot() CoordinatorLayout
-  +inflate(inflater: LayoutInflater)$ FragmentEntrantsManagementBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ FragmentEntrantsManagementBinding
-  +bind(rootView: View)$ FragmentEntrantsManagementBinding
+  +inflate(inflater: LayoutInflater)$ DialogQrcodeBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ DialogQrcodeBinding
+  +bind(rootView: View)$ DialogQrcodeBinding
   +getRoot() View
 }
 class EventRepository {
@@ -1257,6 +974,213 @@ class EventRepository {
   +getUserLocationFromSelected(userId: String, eventId: String, callback: EventRepository.UserLocationFromSelectedCallback) void
   +getSelectedLocations(eventId: String, callback: EventRepository.SelectedLocationsCallback) void
 }
+class EventRepository.CancelledSizeListener {
+  +onSizeReceived(size: int)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.CancelledSizeListener
+class ActivityMainBinding {
+  -rootView: ConstraintLayout
+  +main: ConstraintLayout
+  +getRoot() ConstraintLayout
+  +inflate(inflater: LayoutInflater)$ ActivityMainBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ ActivityMainBinding
+  +bind(rootView: View)$ ActivityMainBinding
+  +getRoot() View
+}
+class EventRepository.InvitedSizeListener {
+  +onSizeReceived(size: int)* void
+  +onInvitedEntrantsFetched(userIds: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.InvitedSizeListener
+class NavBarBinding {
+  -rootView: ConstraintLayout
+  +bottomNavigationView: BottomNavigationView
+  +navHostFragment: FragmentContainerView
+  +getRoot() ConstraintLayout
+  +inflate(inflater: LayoutInflater)$ NavBarBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ NavBarBinding
+  +bind(rootView: View)$ NavBarBinding
+  +getRoot() View
+}
+class NotificationAdapter.EmptyViewHolder
+class UsersListAdapter {
+  -context: Context
+  -users: List
+  +getView(position: int, convertView: View, parent: ViewGroup) View
+}
+class EventAdapter.OnEventListener {
+  +onEventClick(position: int, itemView: View)* void
+}
+<<interface>> EventAdapter.OnEventListener
+class MyFirebaseMessagingService {
+  -TAG: String$
+  -CHANNEL_ID: String$
+  +onMessageReceived(remoteMessage: RemoteMessage) void
+  -sendSystemNotification(title: String, body: String) void
+  +onNewToken(token: String) void
+}
+class ProfileModel {
+  -uid: String
+  -name: String
+  -phoneNumber: String
+  -email: String
+  -lastLogin: Timestamp
+  -notificationsEnabled: Boolean
+  -geolocationEnabled: Boolean
+  -onWaitlistEventIds: ArrayList
+  -onMyEventIds: ArrayList
+  -onInvitedEventIds: ArrayList
+  -role: String
+  -attendingEventIds: ArrayList
+  -cancelledEventIds: ArrayList
+  -lastKnownLocation: GeoPoint
+  +getLastKnownLocation() GeoPoint
+  +setLastKnownLocation(lastKnownLocation: GeoPoint) void
+  +getOnInvitedEventIds() ArrayList
+  +setOnInvitedEventIds(onInvitedEventIds: ArrayList) void
+  +addOnInvitedEventId(eventId: String) void
+  +getAttendingEventIds() ArrayList
+  +setAttendingEventIds(attendingEventIds: ArrayList) void
+  +addAttendingEventId(eventId: String) void
+  +removeInvitedEventId(eventId: String) void
+  +getCancelledEventIds() ArrayList
+  +setCancelledEventIds(cancelledEventIds: ArrayList) void
+  +addCancelledEventId(eventId: String) void
+  +getRole() ProfileModel.UserRole
+  +setRole(role: ProfileModel.UserRole) void
+  +getUid() String
+  +setUid(uid: String) void
+  +getName() String
+  +setName(name: String) void
+  +getEmail() String
+  +setEmail(email: String) void
+  +getPhoneNumber() String
+  +setPhoneNumber(phoneNumber: String) void
+  +getLastLogin() Timestamp
+  +setLastLogin(lastLogin: Timestamp) void
+  +isGeolocationEnabled() Boolean
+  +setGeolocationEnabled(geolocationEnabled: Boolean) void
+  +isNotificationsEnabled() Boolean
+  +setNotificationsEnabled(notificationsEnabled: Boolean) void
+  +getOnWaitlistEventIds() ArrayList
+  +getOnMyEventIds() ArrayList
+  +setOnMyEventIds(onMyEventIds: ArrayList) void
+  +setOnWaitlistEventIds(onWaitlistEventIds: ArrayList) void
+  +addOnWaitlistEventId(eventId: String) void
+  +addOnMyEventId(eventId: String) void
+  +removeOnWaitlistEventId(eventId: String) void
+  +removeOnMyEventId(eventId: String) void
+  +clearOnWaitlistEventIds() void
+}
+class InputFragment {
+  +valid(inputFragment: InputFragment)* boolean
+  +extract(builder: Event.Builder)* Event.Builder
+}
+<<interface>> InputFragment
+class EventRepository.CancelledEntrantsCallback {
+  +onCancelledEntrantsFetched(userIds: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.CancelledEntrantsCallback
+class ViewInputEventLotteryBindingImpl {
+  -sIncludes: ViewDataBinding.IncludedLayouts$
+  -sViewsWithIds: SparseIntArray$
+  -mboundView0: ScrollView
+  -inputEventLotteryIncludeLocationRequirementandroidCheckedAttrChanged: InverseBindingListener
+  -mDirtyFlags: long
+  +invalidateAll() void
+  +hasPendingBindings() boolean
+  +setVariable(variableId: int, variable: Object) boolean
+  +setViewModel(ViewModel: EventLotteryViewModel) void
+  #onFieldChange(localFieldId: int, object: Object, fieldId: int) boolean
+  -onChangeViewModelEventStartTimeDisplay(ViewModelEventStartTimeDisplay: LiveData, fieldId: int) boolean
+  -onChangeViewModelHasLocationRequirement(ViewModelHasLocationRequirement: MutableLiveData, fieldId: int) boolean
+  -onChangeViewModelFinalAttendeeSelectionDateDisplay(ViewModelFinalAttendeeSelectionDateDisplay: LiveData, fieldId: int) boolean
+  -onChangeViewModelEventDateDisplay(ViewModelEventDateDisplay: LiveData, fieldId: int) boolean
+  -onChangeViewModelEventEndTimeDisplay(ViewModelEventEndTimeDisplay: LiveData, fieldId: int) boolean
+  -onChangeViewModelRegistrationStartDateDisplay(ViewModelRegistrationStartDateDisplay: LiveData, fieldId: int) boolean
+  -onChangeViewModelInitialSelectionStartDateDisplay(ViewModelInitialSelectionStartDateDisplay: LiveData, fieldId: int) boolean
+  #executeBindings() void
+}
+class NotificationRepository {
+  -TAG: String$
+  -db: FirebaseFirestore
+  -userNotificationsRef: CollectionReference
+  +getMyNotifications() LiveData
+  +markNotificationAsRead(userNotificationId: String) void
+  +sendNotificationToGroup(title: String, body: String, eventId: String, groupCollection: String) void
+  -createAndFanOutNotification(title: String, body: String, eventId: String, usersToNotify: List) void
+  +getAllNotifications() LiveData
+  +sendNotificationToOrganizer(title: String, body: String, event: Event) void
+}
+class ImageAdapter.ItemClickListener {
+  +onClick(position: int)* void
+}
+<<interface>> ImageAdapter.ItemClickListener
+class EventLotteryViewModel {
+  -eventLotteryFragment: EventLotteryFragment
+  -dateFormatter: SimpleDateFormat
+  +hasWaitlistCapacity: MutableLiveData
+  +hasLocationRequirement: MutableLiveData
+  +waitlistCapacity: MutableLiveData
+  +eventCapacity: MutableLiveData
+  +eventDate: MutableLiveData
+  +eventStartTime: MutableLiveData
+  +eventEndTime: MutableLiveData
+  +registrationStartDate: MutableLiveData
+  +initialSelectionStartDate: MutableLiveData
+  +finalAttendeeSelectionDate: MutableLiveData
+  +waitlistCapacityDisplay() LiveData
+  +eventCapacityDisplay() LiveData
+  +eventDateDisplay() LiveData
+  +eventStartTimeDisplay() LiveData
+  +eventEndTimeDisplay() LiveData
+  +registrationStartDateDisplay() LiveData
+  +initialSelectionStartDateDisplay() LiveData
+  +finalAttendeeSelectionDateDisplay() LiveData
+}
+class QRGenerator {
+  +formatLink(eventId: String)$ String
+  +generate(content: String)$ Bitmap
+}
+class EventListItemBinding {
+  -rootView: CardView
+  +dateText: TextView
+  +eventBackgroundImage: ImageView
+  +eventTaglineText: TextView
+  +eventTitleText: TextView
+  +scrim: View
+  +getRoot() CardView
+  +inflate(inflater: LayoutInflater)$ EventListItemBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ EventListItemBinding
+  +bind(rootView: View)$ EventListItemBinding
+  +getRoot() View
+}
+class ItemEntrantBinding {
+  -rootView: LinearLayout
+  +entrantName: TextView
+  +getRoot() LinearLayout
+  +inflate(inflater: LayoutInflater)$ ItemEntrantBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ ItemEntrantBinding
+  +bind(rootView: View)$ ItemEntrantBinding
+  +getRoot() View
+}
+class NotificationAdapter.OnItemClickListener {
+  +onItemClick(position: int)* void
+}
+<<interface>> NotificationAdapter.OnItemClickListener
+class EventAdapter {
+  ~context: Context
+  ~eventList: List
+  -onEventListener: EventAdapter.OnEventListener
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) EventAdapter.MyViewHolder
+  +onBindViewHolder(holder: EventAdapter.MyViewHolder, position: int) void
+  +getItemCount() int
+  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
+}
 class LoginStartScanningBinding {
   -rootView: ConstraintLayout
   +buttonContinue: Button
@@ -1273,85 +1197,350 @@ class LoginStartScanningBinding {
   +bind(rootView: View)$ LoginStartScanningBinding
   +getRoot() View
 }
-class EventListFragment {
-  -ARG_EVENT: String$
+class EventGeneralFragment {
   -TAG: String$
-  -eventRecyclerView: RecyclerView
-  -adapter: EventAdapter
-  -displayedEvents: List
-  -allEvents: List
-  -eventRepository: EventRepository
+  -binding: ViewInputEventGeneralBinding
+  -viewModel: EventGeneralViewModel
+  -pickMedia: ActivityResultLauncher
+  -googleMap: GoogleMap
+  -autocompleteFragment: AutocompleteSupportFragment
+  +onCreate(savedInstanceState: Bundle) void
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -updateMapLocation() void
+  -setupImagePicker() void
+  +valid(inputFragment: InputFragment) boolean
+  +extract(builder: Event.Builder) Event.Builder
+  +onDestroyView() void
+  +onMapReady(googleMap: GoogleMap) void
+}
+class CsvUtils {
+  +exportToCsv(context: Context, entrantNames: List, filename: String)$ void
+  -shareFile(context: Context, file: File)$ void
+}
+class FragmentUserBinding {
+  -rootView: ConstraintLayout
+  +backButton: MaterialButton
+  +deleteButton: MaterialButton
+  +myEventRecyclerView: RecyclerView
+  +myEventsFilterButton: MaterialButton
+  +myHistoryFilterButton: MaterialButton
+  +profileEmail: TextView
+  +profileImage: ImageView
+  +profileName: TextView
+  +profilePhone: TextView
+  +profileToggleGroup: MaterialButtonToggleGroup
+  +rellyleyyel: RelativeLayout
+  +roleDropdown: AutoCompleteTextView
+  +roleDropdownLayout: TextInputLayout
+  +getRoot() ConstraintLayout
+  +inflate(inflater: LayoutInflater)$ FragmentUserBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ FragmentUserBinding
+  +bind(rootView: View)$ FragmentUserBinding
+  +getRoot() View
+}
+class AllNotificationsFragment {
+  -notificationRecyclerView: RecyclerView
+  -emptyNotificationsTextView: TextView
+  -backButton: Button
+  -headerTextView: TextView
+  -adapter: NotificationAdapter
+  -notificationRepository: NotificationRepository
+  -adapterObserver: RecyclerView.AdapterDataObserver
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -setupRecyclerView() void
+  -setupClickListeners() void
+  -observeNotifications() void
+  -updateEmptyState() void
+  -updateHeaderCount(count: int) void
+  +onDestroyView() void
+  +onResume() void
+}
+class DrawReplacementFragmentBinding {
+  -rootView: MaterialCardView
+  +dialogButtonNegative: Button
+  +dialogButtonPositive: Button
+  +drawReplacementTitle: TextView
+  +replacementMessage: TextView
+  +getRoot() MaterialCardView
+  +inflate(inflater: LayoutInflater)$ DrawReplacementFragmentBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ DrawReplacementFragmentBinding
+  +bind(rootView: View)$ DrawReplacementFragmentBinding
+  +getRoot() View
+}
+class LoginViewFragment {
+  ~mAuth: FirebaseAuth
+  -button_start_scanning: Button
+  -button_criteria: Button
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+}
+class FragmentAccountSettingsBinding {
+  -rootView: ScrollView
+  +adminButton: MaterialButton
+  +backButton: MaterialButton
+  +deleteButton: MaterialButton
+  +emailField: TextInputEditText
+  +geolocationSettings: TextView
+  +geolocationSwitch: MaterialSwitch
+  +notificationSettings: TextView
+  +notificationSwitch: MaterialSwitch
+  +personalInformation: TextView
+  +phoneField: TextInputEditText
+  +profileName: TextView
+  +saveButton: MaterialButton
+  +usernameField: TextInputEditText
+  +getRoot() ScrollView
+  +inflate(inflater: LayoutInflater)$ FragmentAccountSettingsBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ FragmentAccountSettingsBinding
+  +bind(rootView: View)$ FragmentAccountSettingsBinding
+  +getRoot() View
+}
+class ImageAdapter.ViewHolder {
+  -imageView: ImageView
+  -adapter: ImageAdapter
+  +getImageView() ImageView
+  +onClick(v: View) void
+  +onLongClick(v: View) boolean
+}
+class Notification {
+  -eventTitle: String
+  -notificationType: String
+  -eventId: String
+  -image: int
+  -timestamp: Date
+  -notificationId: String
+  -userNotificationId: String
+  -readStatus: boolean
+  +getEventId() String
+  +getEventTitle() String
+  +getNotificationType() String
+  +isReadStatus() boolean
+  +getImage() int
+  +getTimestamp() Date
+  +getNotificationId() String
+  +getUserNotificationId() String
+  +setReadStatus(readStatus: boolean) void
+  +setUserNotificationId(userNotificationId: String) void
+}
+class AdminRepository {
+  -db: FirebaseFirestore
+  +getAllUsers(listener: AdminRepository.OnCompleteListener) void
+  +deleteUser(profile: ProfileModel, callback: AdminRepository.DeleteUserCallback) void
+  +removeUserFromAllEvents(uid: String, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
+  +updateUserRole(profile: ProfileModel, role: ProfileModel.UserRole, callback: AdminRepository.updateCallback) void
+  +deleteEvent(eventId: String, callback: AdminRepository.DeleteEventCallback) void
+  -deleteEventSubcollections(eventId: String, onSuccess: Runnable, onError: AdminRepository.OnErrorCallback) void
+  -removeEventFromAllUsers(eventId: String, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
+  -removeNotificationsAboutEvent(eventId: String, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
+  -deleteUserEvents(uid: String, eventIds: ArrayList, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
+  -sendRoleChangeNotification(userId: String, newRole: ProfileModel.UserRole) void
+  -sendEventDeletedNotification(eventId: String, eventTitle: String) void
+  -sendNotificationToUsers(eventId: String, eventTitle: String, userIds: ArrayList) void
+  +cleanupNotifications() void
+}
+class ActivityCreateEventBindingImpl {
+  -sIncludes: ViewDataBinding.IncludedLayouts$
+  -sViewsWithIds: SparseIntArray$
+  -mboundView0: ConstraintLayout
+  -mDirtyFlags: long
+  +invalidateAll() void
+  +hasPendingBindings() boolean
+  +setVariable(variableId: int, variable: Object) boolean
+  #onFieldChange(localFieldId: int, object: Object, fieldId: int) boolean
+  #executeBindings() void
+}
+class MainActivity {
+  -navBarBinding: NavBarBinding
+  -adminModeManager: AdminModeManager
+  -TAG: String$
+  -mAuth: FirebaseAuth
+  -profileViewModel: ProfileViewModel
+  -previouslySelectedItemId: int
+  -loadingManager: LoadingManager
+  -hasCheckedLotteries: boolean
+  -fusedLocationClient: FusedLocationProviderClient
+  -navController: NavController
+  -repo: ProfileRepository
+  -isObserverInitialized: boolean
+  -requestNotificationPermissionLauncher: ActivityResultLauncher
+  -requestLocationPermissionLauncher: ActivityResultLauncher
+  #onCreate(savedInstanceState: Bundle) void
+  +setLoading(isLoading: boolean) void
+  +setLoading(isLoading: boolean, message: String) void
+  -askNotificationPermission() void
+  +onStart() void
+  #onNewIntent(intent: Intent) void
+  #onResume() void
+  -signInAnonymously() void
+  -handleUserSignIn(user: FirebaseUser) void
+  -checkGeolocationPermission(profile: ProfileModel) void
+  -fetchLastKnownLocation() void
+  +setBottomNavigationVisibility(visibility: int) void
+  -applyMenuVisibility(profile: ProfileModel, isAdminMode: boolean) void
+  -checkOrganizerEventsForLottery(profile: ProfileModel) void
+}
+class NotificationAdapter.NotificationViewHolder {
+  ~eventImage: ImageView
+  ~eventTitle: TextView
+  ~notificationType: TextView
+  ~unreadIndicator: View
+}
+class RadarDefaultViewBinding {
+  -rootView: ConstraintLayout
+  +radarAnimationView: RadarView
+  +staticLogo: ImageView
+  +getRoot() ConstraintLayout
+  +inflate(inflater: LayoutInflater)$ RadarDefaultViewBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ RadarDefaultViewBinding
+  +bind(rootView: View)$ RadarDefaultViewBinding
+  +getRoot() View
+}
+class EventRepository.SelectedLocationsCallback {
+  +onSelectedLocationsFetched(locations: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.SelectedLocationsCallback
+class LoginCriteriaFragment {
+  -button_back: ImageButton
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+}
+class DataBinderMapperImpl.InnerBrLookup {
+  ~sKeys: SparseArray$
+}
+class EventRepository.InvitedEntrantsCallback {
+  +onInvitedEntrantsFetched(userIds: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.InvitedEntrantsCallback
+class Time {
+  -hour: int
+  -minute: int
+  +getHour() int
+  +setHour(hour: int) void
+  +getMinute() int
+  +setMinute(minute: int) void
+  +toString() String
+  +compareTo(o: Time) int
+  +lessThan(o: Time) boolean
+  +compareTo(o: Object) int
+}
+class UserFragment {
+  -USER_PROFILE: String$
+  -FIRST_ADMIN: String$
+  -userProfile: ProfileModel
+  -adminRepository: AdminRepository
+  -roleDropdown: AutoCompleteTextView
+  -roleDropdownLayout: TextInputLayout
+  -deleteButton: MaterialButton
+  -backButton: MaterialButton
+  -profileName: TextView
+  -profilePhone: TextView
+  -profileEmail: TextView
   -profileViewModel: ProfileViewModel
   -currentUserProfile: ProfileModel
-  -notificationButton: Button
+  -myEventRecyclerView: RecyclerView
+  -adapter: EventAdapter
   -toggleGroup: MaterialButtonToggleGroup
-  -notificationBadge: TextView
-  -notificationRepository: NotificationRepository
-  -filterButton: Button
-  -chipGroup: ChipGroup
-  -filterModel: FilterModel
-  +newInstance(event: Event)$ EventListFragment
+  -allEvents: List
+  -displayedEvents: List
+  -eventRepository: EventRepository
+  +newInstance(profile: ProfileModel)$ UserFragment
+  +onCreate(savedInstanceState: Bundle) void
   +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +removeActiveFilter(group: ChipGroup, selected: List) void
-  +showActiveFilter(filter: FilterModel.EventFilter) void
   +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -observeEvents() void
-  -observeUserProfile() void
-  -updateNotificationButtonUI(profile: ProfileModel) void
-  -observeUnreadNotifications() void
   -setupToggleListener() void
+  -observeEvents() void
   -filterAndDisplayEvents() void
   +onEventClick(position: int, itemView: View) void
   +onResume() void
+  +confirmAccountDelete() void
 }
-class CsvExportBinding {
-  -rootView: MaterialCardView
-  +csvCreatedMessage: TextView
-  +csvCreatedTitle: TextView
-  +dialogButtonCancel: Button
-  +dialogButtonDownload: Button
-  +getRoot() MaterialCardView
-  +inflate(inflater: LayoutInflater)$ CsvExportBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ CsvExportBinding
-  +bind(rootView: View)$ CsvExportBinding
-  +getRoot() View
-}
-class ImageAdapter.ItemLongClickListener {
-  +onItemLongClick(position: int)* void
-}
-<<interface>> ImageAdapter.ItemLongClickListener
-class ProfileRepository.ReadCallback {
-  +onProfileLoaded(profile: ProfileModel)* void
+class EventRepository.InvitedLocationsCallback {
+  +onInvitedLocationsFetched(locations: List)* void
   +onError(e: Exception)* void
 }
-<<interface>> ProfileRepository.ReadCallback
-class FilterEventsFragment {
-  +TAG: String$
-  -filterModel: FilterModel
-  -chipGroup: ChipGroup
-  -uiState: FilterEventsFragment.FilterEventsFragmentState
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
+<<interface>> EventRepository.InvitedLocationsCallback
+class ProfileRepository.WriteCallback {
+  +onSuccess()* void
+  +onError(e: Exception)* void
 }
-class FilterEventsFragment.FilterEventsFragmentState {
-  +selectedChips: List
-  +selectedDate: Date
+<<interface>> ProfileRepository.WriteCallback
+class CategoryChipGroupBinding {
+  -rootView: ChipGroup
+  +getRoot() ChipGroup
+  +inflate(inflater: LayoutInflater)$ CategoryChipGroupBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ CategoryChipGroupBinding
+  +bind(rootView: View)$ CategoryChipGroupBinding
+  +getRoot() View
 }
-class LoadingManager {
-  -overlayView: View
-  -loadingText: TextView
-  -radarView: RadarView
-  +show(message: String) void
-  +hide() void
+class EventRepository.SingleEventListener {
+  +onEventLoaded(event: Event)* void
+  +onError(e: Exception)* void
 }
-class NavBarBinding {
+<<interface>> EventRepository.SingleEventListener
+class EventRepository.WaitlistEntrantsCallback {
+  +onWaitlistEntrantsFetched(userIds: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.WaitlistEntrantsCallback
+class ViewInputEventGeneralBinding {
+  +autocompleteFragment: FragmentContainerView
+  +createEventGeneralChipGroup: CategoryChipGroupBinding
+  +createEventGeneralTagline: TextInputEditText
+  +inputEventGeneralPickImage: ShapeableImageView
+  +mapFragment: FragmentContainerView
+  #mViewModel: EventGeneralViewModel
+  +setViewModel(viewModel: EventGeneralViewModel)* void
+  +getViewModel() EventGeneralViewModel
+  +inflate(inflater: LayoutInflater, root: ViewGroup, attachToRoot: boolean)$ ViewInputEventGeneralBinding
+  +inflate(inflater: LayoutInflater, root: ViewGroup, attachToRoot: boolean, component: Object)$ ViewInputEventGeneralBinding
+  +inflate(inflater: LayoutInflater)$ ViewInputEventGeneralBinding
+  +inflate(inflater: LayoutInflater, component: Object)$ ViewInputEventGeneralBinding
+  +bind(view: View)$ ViewInputEventGeneralBinding
+  +bind(view: View, component: Object)$ ViewInputEventGeneralBinding
+}
+<<abstract>> ViewInputEventGeneralBinding
+class AdminRepository.OnErrorCallback {
+  +onError(e: Exception)* void
+}
+<<interface>> AdminRepository.OnErrorCallback
+class AdminModeManager {
+  -PREFS_NAME: String$
+  -KEY_ADMIN_MODE: String$
+  -TAG: String$
+  -instance: AdminModeManager$
+  -prefs: SharedPreferences
+  -adminModeLiveData: MutableLiveData
+  -db: FirebaseFirestore
+  -auth: FirebaseAuth
+  -userDocListener: DocumentReference
+  -navController: NavController
+  -context: Context
+  +getInstance(context: Context)$ AdminModeManager
+  +setNavController(navController: NavController) void
+  +startMonitoringAdminStatus() void
+  +stopMonitoringAdminStatus() void
+  -handleAdminPermissionsRevoked() void
+  +isAdminModeOn() boolean
+  +setAdminModeOn(on: boolean) void
+  +getAdminModeLiveData() LiveData
+}
+class OrganizerEventViewBinding {
   -rootView: ConstraintLayout
-  +bottomNavigationView: BottomNavigationView
-  +navHostFragment: FragmentContainerView
+  +backButton: MaterialButton
+  +detailsContainer: LinearLayout
+  +editEventButton: Button
+  +eventDescription: TextView
+  +eventImage: ImageView
+  +eventTitle: TextView
+  +nestedScrollView: NestedScrollView
+  +statusBarImage: ImageView
   +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ NavBarBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ NavBarBinding
-  +bind(rootView: View)$ NavBarBinding
+  +inflate(inflater: LayoutInflater)$ OrganizerEventViewBinding
+  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ OrganizerEventViewBinding
+  +bind(rootView: View)$ OrganizerEventViewBinding
   +getRoot() View
 }
 class NotificationFragment {
@@ -1369,199 +1558,10 @@ class NotificationFragment {
   -checkEmpty() void
   +onDestroyView() void
 }
-class LoginStartScanningFragment {
-  -button_continue: Button
-  -TAG: String$
-  -username: String
-  -email: String
-  -phoneNumber: String
-  -deviceId: String
-  -uid: String
-  -profileViewModel: ProfileViewModel
-  -mAuth: FirebaseAuth
-  -isObserverInitialized: boolean
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  -setupUI(view: View) void
-  +onResume() void
-  -updateOrCreateUser() void
-  -saveProfile(uid: String) void
+class FilterEventsFragment.FilterEventsFragmentState {
+  +selectedChips: List
+  +selectedDate: Date
 }
-class EventListBinding {
-  -rootView: ConstraintLayout
-  +attendingFilterButton: MaterialButton
-  +btnNotification: Button
-  +buttonFilter: Button
-  +categoryChipGroupEventList: CategoryChipGroupBinding
-  +chipScrollView: HorizontalScrollView
-  +discoverFilterButton: MaterialButton
-  +eventListRecyclerView: RecyclerView
-  +linearLayout: LinearLayout
-  +notificationBadge: TextView
-  +toggleGroup: MaterialButtonToggleGroup
-  +waitlistFilterButton: MaterialButton
-  +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ EventListBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ EventListBinding
-  +bind(rootView: View)$ EventListBinding
-  +getRoot() View
-}
-class EventLotteryFragment {
-  -TAG: String$
-  -binding: ViewInputEventLotteryBinding
-  -viewModel: EventLotteryViewModel
-  -bottomSheetProvider: BottomSheetProvider
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -setupDateTimePickers() void
-  -setupInputListeners() void
-  +valid(inputFragment: InputFragment) boolean
-  +extract(builder: Event.Builder) Event.Builder
-  +onDestroyView() void
-}
-class EventRepository.InvitedEntrantsCallback {
-  +onInvitedEntrantsFetched(userIds: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.InvitedEntrantsCallback
-class EventAdapter {
-  ~context: Context
-  ~eventList: List
-  -onEventListener: EventAdapter.OnEventListener
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) EventAdapter.MyViewHolder
-  +onBindViewHolder(holder: EventAdapter.MyViewHolder, position: int) void
-  +getItemCount() int
-  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
-}
-class EventRepository.CancelledSizeListener {
-  +onSizeReceived(size: int)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.CancelledSizeListener
-class ActivityCreateEventBinding {
-  +createEventAppBar: AppBarLayout
-  +createEventSubmitButtonToolbar: MaterialButton
-  +createEventTabLayout: TabLayout
-  +createEventToolbar: MaterialToolbar
-  +createEventWizardSectionInputHolder: FragmentContainerView
-  +inflate(inflater: LayoutInflater, root: ViewGroup, attachToRoot: boolean)$ ActivityCreateEventBinding
-  +inflate(inflater: LayoutInflater, root: ViewGroup, attachToRoot: boolean, component: Object)$ ActivityCreateEventBinding
-  +inflate(inflater: LayoutInflater)$ ActivityCreateEventBinding
-  +inflate(inflater: LayoutInflater, component: Object)$ ActivityCreateEventBinding
-  +bind(view: View)$ ActivityCreateEventBinding
-  +bind(view: View, component: Object)$ ActivityCreateEventBinding
-}
-<<abstract>> ActivityCreateEventBinding
-class Event.Builder {
-  -eventGeneralFragment: EventGeneralFragment
-  -eventLotteryFragment: EventLotteryFragment
-  -event: Event
-  +title(title: String) Event.Builder
-  +description(description: String) Event.Builder
-  +tagline(tagline: String) Event.Builder
-  +categories(categories: List) Event.Builder
-  +bannerImage(bitmap: Bitmap) Event.Builder
-  +waitlistCapacity(capacity: Optional) Event.Builder
-  +eventCapacity(capacity: int) Event.Builder
-  +eventStartDate(date: Date) Event.Builder
-  +eventEndDate(date: Date) Event.Builder
-  +eventStartTime(time: Time) Event.Builder
-  +eventEndTime(time: Time) Event.Builder
-  +registrationStartDate(date: Date) Event.Builder
-  +initialSelectionStartDate(date: Date) Event.Builder
-  +finalSelectionDate(date: Date) Event.Builder
-  +location(geoPoint: GeoPoint, name: String) Event.Builder
-  +requireLocation(require: boolean) Event.Builder
-  +build() Event
-}
-class EventRepository.CancelledEntrantsCallback {
-  +onCancelledEntrantsFetched(userIds: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.CancelledEntrantsCallback
-class EventRepository.WaitlistLocationsCallback {
-  +onWaitlistLocationsFetched(locations: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.WaitlistLocationsCallback
-class OrganizerEventViewBinding {
-  -rootView: ConstraintLayout
-  +backButton: MaterialButton
-  +detailsContainer: LinearLayout
-  +editEventButton: Button
-  +eventDescription: TextView
-  +eventImage: ImageView
-  +eventTitle: TextView
-  +nestedScrollView: NestedScrollView
-  +statusBarImage: ImageView
-  +getRoot() ConstraintLayout
-  +inflate(inflater: LayoutInflater)$ OrganizerEventViewBinding
-  +inflate(inflater: LayoutInflater, parent: ViewGroup, attachToParent: boolean)$ OrganizerEventViewBinding
-  +bind(rootView: View)$ OrganizerEventViewBinding
-  +getRoot() View
-}
-class Section {
-  GENERAL
-  LOTTERY
-  firstSection
-  lastSection
-  -VALUES: Section[]$
-  +values()$ Section[]
-  +valueOf(name: String)$ Section
-  +getTitle() String
-  +isGeneralValid(title: String, description: String) boolean
-  +isDatetimeValid(eventDate: Date, eventStartTime: Time, eventEndTime: Time) boolean
-  -values()$ Section[]
-}
-<<enumeration>> Section
-class MyFirebaseMessagingService {
-  -TAG: String$
-  -CHANNEL_ID: String$
-  +onMessageReceived(remoteMessage: RemoteMessage) void
-  -sendSystemNotification(title: String, body: String) void
-  +onNewToken(token: String) void
-}
-class ImageAdapter {
-  ~images: List
-  -clickListeners: ArrayList
-  -longClickListeners: ArrayList
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) ImageAdapter.ViewHolder
-  +onBindViewHolder(holder: ImageAdapter.ViewHolder, position: int) void
-  +addOnItemClickListener(clickListener: ImageAdapter.ItemClickListener) void
-  +addOnItemLongClickListener(longClickListener: ImageAdapter.ItemLongClickListener) void
-  +getItemCount() int
-  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
-}
-class ViewInputEventLotteryBinding {
-  +eventDeadlineFinalDecisionDate: TextInputEditText
-  +eventDeadlineRegistrationStartDate: TextInputEditText
-  +eventDeadlineSelectionStartDate: TextInputEditText
-  +inputEventDatetimeDaterangeTextInput: TextInputEditText
-  +inputEventDatetimeDaterangeTextInputLayout: TextInputLayout
-  +inputEventDatetimeEndTextInput: TextInputEditText
-  +inputEventDatetimeEndTextInputLayout: TextInputLayout
-  +inputEventDatetimeStartTextInput: TextInputEditText
-  +inputEventDatetimeStartTextInputLayout: TextInputLayout
-  +inputEventDetailsFinalDecisionStartDate: TextInputLayout
-  +inputEventDetailsRegistrationStartDate: TextInputLayout
-  +inputEventDetailsSelectionStartDate: TextInputLayout
-  +inputEventLotteryEventCapacity: TextInputLayout
-  +inputEventLotteryIncludeLocationRequirement: MaterialCheckBox
-  +inputEventLotteryWaitlistCapacity: TextInputLayout
-  +lotterySectionEventCapacityInput: TextInputEditText
-  +lotterySectionWaitlistCapacityInput: TextInputEditText
-  #mViewModel: EventLotteryViewModel
-  +setViewModel(viewModel: EventLotteryViewModel)* void
-  +getViewModel() EventLotteryViewModel
-  +inflate(inflater: LayoutInflater, root: ViewGroup, attachToRoot: boolean)$ ViewInputEventLotteryBinding
-  +inflate(inflater: LayoutInflater, root: ViewGroup, attachToRoot: boolean, component: Object)$ ViewInputEventLotteryBinding
-  +inflate(inflater: LayoutInflater)$ ViewInputEventLotteryBinding
-  +inflate(inflater: LayoutInflater, component: Object)$ ViewInputEventLotteryBinding
-  +bind(view: View)$ ViewInputEventLotteryBinding
-  +bind(view: View, component: Object)$ ViewInputEventLotteryBinding
-}
-<<abstract>> ViewInputEventLotteryBinding
 AccountSettingsFragment --|> Fragment
 ActivityCreateEventBinding --|> ViewDataBinding
 ActivityCreateEventBindingImpl --|> ActivityCreateEventBinding
