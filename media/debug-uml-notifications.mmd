@@ -8,11 +8,6 @@ umlink:
     pattern: com.rocket.radar.notifications
 ---
 classDiagram
-class NotificationAdapter.EmptyViewHolder
-class NotificationAdapter.OnItemClickListener {
-  +onItemClick(position: int)* void
-}
-<<interface>> NotificationAdapter.OnItemClickListener
 class MyFirebaseMessagingService {
   -TAG: String$
   -CHANNEL_ID: String$
@@ -26,6 +21,14 @@ class NotificationAdapter.NotificationViewHolder {
   ~notificationType: TextView
   ~unreadIndicator: View
 }
+class NotificationAdapter.OnItemClickListener {
+  +onItemClick(position: int)* void
+}
+<<interface>> NotificationAdapter.OnItemClickListener
+class NotificationAdapter.SeparatorViewHolder {
+  ~separatorText: TextView
+}
+class NotificationAdapter.EmptyViewHolder
 class Notification {
   -eventTitle: String
   -notificationType: String
@@ -45,20 +48,6 @@ class Notification {
   +getUserNotificationId() String
   +setReadStatus(readStatus: boolean) void
   +setUserNotificationId(userNotificationId: String) void
-}
-class NotificationAdapter.SeparatorViewHolder {
-  ~separatorText: TextView
-}
-class NotificationRepository {
-  -TAG: String$
-  -db: FirebaseFirestore
-  -userNotificationsRef: CollectionReference
-  +getMyNotifications() LiveData
-  +markNotificationAsRead(userNotificationId: String) void
-  +sendNotificationToGroup(title: String, body: String, eventId: String, groupCollection: String) void
-  -createAndFanOutNotification(title: String, body: String, eventId: String, usersToNotify: List) void
-  +getAllNotifications() LiveData
-  +sendNotificationToOrganizer(title: String, body: String, event: Event) void
 }
 class NotificationAdapter {
   -VIEW_TYPE_NOTIFICATION: int$
@@ -98,6 +87,17 @@ class NotificationFragment {
   -observeNotifications() void
   -checkEmpty() void
   +onDestroyView() void
+}
+class NotificationRepository {
+  -TAG: String$
+  -db: FirebaseFirestore
+  -userNotificationsRef: CollectionReference
+  +getMyNotifications() LiveData
+  +markNotificationAsRead(userNotificationId: String) void
+  +sendNotificationToGroup(title: String, body: String, eventId: String, groupCollection: String) void
+  -createAndFanOutNotification(title: String, body: String, eventId: String, usersToNotify: List) void
+  +getAllNotifications() LiveData
+  +sendNotificationToOrganizer(title: String, body: String, event: Event) void
 }
 MyFirebaseMessagingService --|> FirebaseMessagingService
 NotificationAdapter --|> RecyclerView.Adapter
