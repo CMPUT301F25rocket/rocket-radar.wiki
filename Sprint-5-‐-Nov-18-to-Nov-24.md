@@ -16,6 +16,10 @@
 ### Braden
 
 ### Matthew
+- [X] Tests for create event
+- [ ] Setup emulator wrapping for (partialc completion braden finished it)
+- [X] Some code cleanup
+- [X] Admin image browsing and delete.
 
 ### Laurie
 - Busy making robot dog for CMPUT 312 Final.
@@ -44,6 +48,7 @@
 - Finished US 01.04.02
 
 ### Matthew
+Up above under assignments.
 
 ### Laurie
 - Busy making robot dog for CMPUT 312 Final.

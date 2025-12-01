@@ -17,6 +17,13 @@
 - logic for pizza bar status
 
 ### Matthew
+- [X] Remove Draft Events
+- [X] Remove redundant fields from create events
+- [ ] Fix UML
+- [X] Fix event view back button on QR scan
+- [X] Make create event properly restore state when changing between pages
+- [X] Fix event filtering regression and refactor the code.
+
 
 ### Laurie
 - Update full UML
@@ -44,6 +51,7 @@
 - worked on the presentation with group
 
 ### Matthew
+Statuses are available up above under the assignements
 
 ### Laurie
 - Updated full UML
