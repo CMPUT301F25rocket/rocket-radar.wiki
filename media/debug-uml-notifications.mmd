@@ -8,12 +8,11 @@ umlink:
     pattern: com.rocket.radar.notifications
 ---
 classDiagram
-class MyFirebaseMessagingService {
-  -TAG: String$
-  -CHANNEL_ID: String$
-  +onMessageReceived(remoteMessage: RemoteMessage) void
-  -sendSystemNotification(title: String, body: String) void
-  +onNewToken(token: String) void
+class NotificationAdapter.NotificationViewHolder {
+  ~eventImage: ImageView
+  ~eventTitle: TextView
+  ~notificationType: TextView
+  ~unreadIndicator: View
 }
 class NotificationAdapter {
   -VIEW_TYPE_NOTIFICATION: int$
@@ -39,36 +38,17 @@ class NotificationAdapter {
   +getItemCount() int
   +getLastClickedPosition() int
 }
-class NotificationAdapter.NotificationViewHolder {
-  ~eventImage: ImageView
-  ~eventTitle: TextView
-  ~notificationType: TextView
-  ~unreadIndicator: View
+class MyFirebaseMessagingService {
+  -TAG: String$
+  -CHANNEL_ID: String$
+  +onMessageReceived(remoteMessage: RemoteMessage) void
+  -sendSystemNotification(title: String, body: String) void
+  +onNewToken(token: String) void
 }
+class NotificationAdapter.EmptyViewHolder
 class NotificationAdapter.SeparatorViewHolder {
   ~separatorText: TextView
 }
-class Notification {
-  -eventTitle: String
-  -notificationType: String
-  -eventId: String
-  -image: int
-  -timestamp: Date
-  -notificationId: String
-  -userNotificationId: String
-  -readStatus: boolean
-  +getEventId() String
-  +getEventTitle() String
-  +getNotificationType() String
-  +isReadStatus() boolean
-  +getImage() int
-  +getTimestamp() Date
-  +getNotificationId() String
-  +getUserNotificationId() String
-  +setReadStatus(readStatus: boolean) void
-  +setUserNotificationId(userNotificationId: String) void
-}
-class NotificationAdapter.EmptyViewHolder
 class NotificationFragment {
   -notificationRecyclerView: RecyclerView
   -emptyNotificationsTextView: TextView
@@ -94,6 +74,26 @@ class NotificationRepository {
   -createAndFanOutNotification(title: String, body: String, eventId: String, usersToNotify: List) void
   +getAllNotifications() LiveData
   +sendNotificationToOrganizer(title: String, body: String, event: Event) void
+}
+class Notification {
+  -eventTitle: String
+  -notificationType: String
+  -eventId: String
+  -image: int
+  -timestamp: Date
+  -notificationId: String
+  -userNotificationId: String
+  -readStatus: boolean
+  +getEventId() String
+  +getEventTitle() String
+  +getNotificationType() String
+  +isReadStatus() boolean
+  +getImage() int
+  +getTimestamp() Date
+  +getNotificationId() String
+  +getUserNotificationId() String
+  +setReadStatus(readStatus: boolean) void
+  +setUserNotificationId(userNotificationId: String) void
 }
 class NotificationAdapter.OnItemClickListener {
   +onItemClick(position: int)* void

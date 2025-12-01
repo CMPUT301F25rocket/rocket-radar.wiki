@@ -11,6 +11,20 @@ umlink:
     pattern: com.rocket.radar.eventmanagement
 ---
 classDiagram
+class Section {
+  GENERAL
+  LOTTERY
+  firstSection
+  lastSection
+  -VALUES: Section[]$
+  +values()$ Section[]
+  +valueOf(name: String)$ Section
+  +getTitle() String
+  +isGeneralValid(title: String, description: String) boolean
+  +isDatetimeValid(eventDate: Date, eventStartTime: Time, eventEndTime: Time) boolean
+  -values()$ Section[]
+}
+<<enumeration>> Section
 class Time {
   -hour: int
   -minute: int
@@ -23,11 +37,28 @@ class Time {
   +lessThan(o: Time) boolean
   +compareTo(o: Object) int
 }
-class InputFragment {
-  +valid(inputFragment: InputFragment)* boolean
-  +extract(builder: Event.Builder)* Event.Builder
+class EventLotteryViewModel {
+  -eventLotteryFragment: EventLotteryFragment
+  -dateFormatter: SimpleDateFormat
+  +hasWaitlistCapacity: MutableLiveData
+  +hasLocationRequirement: MutableLiveData
+  +waitlistCapacity: MutableLiveData
+  +eventCapacity: MutableLiveData
+  +eventDate: MutableLiveData
+  +eventStartTime: MutableLiveData
+  +eventEndTime: MutableLiveData
+  +registrationStartDate: MutableLiveData
+  +initialSelectionStartDate: MutableLiveData
+  +finalAttendeeSelectionDate: MutableLiveData
+  +waitlistCapacityDisplay() LiveData
+  +eventCapacityDisplay() LiveData
+  +eventDateDisplay() LiveData
+  +eventStartTimeDisplay() LiveData
+  +eventEndTimeDisplay() LiveData
+  +registrationStartDateDisplay() LiveData
+  +initialSelectionStartDateDisplay() LiveData
+  +finalAttendeeSelectionDateDisplay() LiveData
 }
-<<interface>> InputFragment
 class EventGeneralViewModel {
   -eventGeneralFragment: EventGeneralFragment
   +title: MutableLiveData
@@ -39,11 +70,28 @@ class EventGeneralViewModel {
   +locationName: MutableLiveData
   +categories: MutableLiveData
 }
-class BottomSheetProvider {
-  +openCalendarBottomSheet(sink: MutableLiveData, view: View)* void
-  +openTimeBottomSheet(sink: MutableLiveData, view: View)* void
+class InputFragment {
+  +valid(inputFragment: InputFragment)* boolean
+  +extract(builder: Event.Builder)* Event.Builder
 }
-<<interface>> BottomSheetProvider
+<<interface>> InputFragment
+class EventGeneralFragment {
+  -TAG: String$
+  -binding: ViewInputEventGeneralBinding
+  -viewModel: EventGeneralViewModel
+  -pickMedia: ActivityResultLauncher
+  -googleMap: GoogleMap
+  -autocompleteFragment: AutocompleteSupportFragment
+  +onCreate(savedInstanceState: Bundle) void
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -updateMapLocation() void
+  -setupImagePicker() void
+  +valid(inputFragment: InputFragment) boolean
+  +extract(builder: Event.Builder) Event.Builder
+  +onDestroyView() void
+  +onMapReady(googleMap: GoogleMap) void
+}
 class CreateEventActivity {
   +TAG: String$
   ~binding: ActivityCreateEventBinding
@@ -73,59 +121,11 @@ class EventLotteryFragment {
   +extract(builder: Event.Builder) Event.Builder
   +onDestroyView() void
 }
-class EventGeneralFragment {
-  -TAG: String$
-  -binding: ViewInputEventGeneralBinding
-  -viewModel: EventGeneralViewModel
-  -pickMedia: ActivityResultLauncher
-  -googleMap: GoogleMap
-  -autocompleteFragment: AutocompleteSupportFragment
-  +onCreate(savedInstanceState: Bundle) void
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -updateMapLocation() void
-  -setupImagePicker() void
-  +valid(inputFragment: InputFragment) boolean
-  +extract(builder: Event.Builder) Event.Builder
-  +onDestroyView() void
-  +onMapReady(googleMap: GoogleMap) void
+class BottomSheetProvider {
+  +openCalendarBottomSheet(sink: MutableLiveData, view: View)* void
+  +openTimeBottomSheet(sink: MutableLiveData, view: View)* void
 }
-class EventLotteryViewModel {
-  -eventLotteryFragment: EventLotteryFragment
-  -dateFormatter: SimpleDateFormat
-  +hasWaitlistCapacity: MutableLiveData
-  +hasLocationRequirement: MutableLiveData
-  +waitlistCapacity: MutableLiveData
-  +eventCapacity: MutableLiveData
-  +eventDate: MutableLiveData
-  +eventStartTime: MutableLiveData
-  +eventEndTime: MutableLiveData
-  +registrationStartDate: MutableLiveData
-  +initialSelectionStartDate: MutableLiveData
-  +finalAttendeeSelectionDate: MutableLiveData
-  +waitlistCapacityDisplay() LiveData
-  +eventCapacityDisplay() LiveData
-  +eventDateDisplay() LiveData
-  +eventStartTimeDisplay() LiveData
-  +eventEndTimeDisplay() LiveData
-  +registrationStartDateDisplay() LiveData
-  +initialSelectionStartDateDisplay() LiveData
-  +finalAttendeeSelectionDateDisplay() LiveData
-}
-class Section {
-  GENERAL
-  LOTTERY
-  firstSection
-  lastSection
-  -VALUES: Section[]$
-  +values()$ Section[]
-  +valueOf(name: String)$ Section
-  +getTitle() String
-  +isGeneralValid(title: String, description: String) boolean
-  +isDatetimeValid(eventDate: Date, eventStartTime: Time, eventEndTime: Time) boolean
-  -values()$ Section[]
-}
-<<enumeration>> Section
+<<interface>> BottomSheetProvider
 CreateEventActivity --|> AppCompatActivity
 CreateEventActivity ..|> BottomSheetProvider
 EventGeneralFragment --|> Fragment
