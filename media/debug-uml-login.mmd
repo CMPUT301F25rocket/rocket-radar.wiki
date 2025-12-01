@@ -8,6 +8,10 @@ umlink:
     pattern: com.rocket.radar.login
 ---
 classDiagram
+class LoginCriteriaFragment {
+  -button_back: ImageButton
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+}
 class LoginStartScanningFragment {
   -button_continue: Button
   -TAG: String$
@@ -31,10 +35,6 @@ class LoginViewFragment {
   -button_criteria: Button
   +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
   +onViewCreated(view: View, savedInstanceState: Bundle) void
-}
-class LoginCriteriaFragment {
-  -button_back: ImageButton
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
 }
 LoginCriteriaFragment --|> Fragment
 LoginStartScanningFragment --|> Fragment
