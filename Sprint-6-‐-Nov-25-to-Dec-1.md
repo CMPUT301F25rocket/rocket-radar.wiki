@@ -12,6 +12,9 @@
 - Continued providing architectural guidance as needed for remaining user stories
 
 ### Braden
+- fix bugs
+- implement the event location
+- logic for pizza bar status
 
 ### Matthew
 
@@ -29,6 +32,16 @@
 ### Bernabe
 
 ### Braden
+- Attempted to implement animations (failed miserably)
+- Implemented a loading screen
+- fixed attending filter tab
+- complete the event history user story
+- implemented waitlist capacity logic
+- fixed client side management for reject/accept
+- created new pizza bar images
+- implemented the logic for changing the pizza bar status
+- implemented organizer being able to set location
+- worked on the presentation with group
 
 ### Matthew
 
