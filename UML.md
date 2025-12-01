@@ -3,14 +3,23 @@
 ![high level uml](media/uml-radar.svg)
 
 # Packages
+## Admin
+![admin uml](media/uml-admin.svg)
+
 ## Event Management
 ![event management uml](media/uml-eventmanagement.svg)
 
 ## Events
 ![events uml](media/uml-events.svg)
 
+## Loading Screen
+![loading screen uml](media/uml-loadingscreen.svg)
+
 ## Login
 ![login uml](media/uml-login.svg)
+
+## Lottery
+![lottery uml](media/uml-lottery.svg)
 
 ## Notifications
 ![notifications uml](media/uml-notifications.svg)
