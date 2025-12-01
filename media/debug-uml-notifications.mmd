@@ -8,21 +8,39 @@ umlink:
     pattern: com.rocket.radar.notifications
 ---
 classDiagram
-class NotificationAdapter.SeparatorViewHolder {
-  ~separatorText: TextView
-}
-class MyFirebaseMessagingService {
-  -TAG: String$
-  -CHANNEL_ID: String$
-  +onMessageReceived(remoteMessage: RemoteMessage) void
-  -sendSystemNotification(title: String, body: String) void
-  +onNewToken(token: String) void
+class NotificationAdapter.EmptyViewHolder
+class NotificationAdapter {
+  -VIEW_TYPE_NOTIFICATION: int$
+  -VIEW_TYPE_SEPARATOR: int$
+  -VIEW_TYPE_EMPTY: int$
+  -context: Context
+  -notificationList: List
+  -repository: NotificationRepository
+  -eventRepository: EventRepository
+  -eventCache: Map
+  -lastClickedPosition: int
+  -separatorIndex: int
+  -onItemClickListener: NotificationAdapter.OnItemClickListener
+  +setOnItemClickListener(listener: NotificationAdapter.OnItemClickListener) void
+  +setNotifications(newNotifications: List) void
+  +updateEventCache(events: List) void
+  -calculateSeparatorIndex() void
+  +getItemViewType(position: int) int
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
+  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
+  -navigateToEvent(v: View, event: Event, holder: NotificationAdapter.NotificationViewHolder) void
+  -fallbackManualNavigation(event: Event, holder: NotificationAdapter.NotificationViewHolder) void
+  +getItemCount() int
+  +getLastClickedPosition() int
 }
 class NotificationAdapter.NotificationViewHolder {
   ~eventImage: ImageView
   ~eventTitle: TextView
   ~notificationType: TextView
   ~unreadIndicator: View
+}
+class NotificationAdapter.SeparatorViewHolder {
+  ~separatorText: TextView
 }
 class NotificationFragment {
   -notificationRecyclerView: RecyclerView
@@ -50,34 +68,6 @@ class NotificationRepository {
   +getAllNotifications() LiveData
   +sendNotificationToOrganizer(title: String, body: String, event: Event) void
 }
-class NotificationAdapter.OnItemClickListener {
-  +onItemClick(position: int)* void
-}
-<<interface>> NotificationAdapter.OnItemClickListener
-class NotificationAdapter {
-  -VIEW_TYPE_NOTIFICATION: int$
-  -VIEW_TYPE_SEPARATOR: int$
-  -VIEW_TYPE_EMPTY: int$
-  -context: Context
-  -notificationList: List
-  -repository: NotificationRepository
-  -eventRepository: EventRepository
-  -eventCache: Map
-  -lastClickedPosition: int
-  -separatorIndex: int
-  -onItemClickListener: NotificationAdapter.OnItemClickListener
-  +setOnItemClickListener(listener: NotificationAdapter.OnItemClickListener) void
-  +setNotifications(newNotifications: List) void
-  +updateEventCache(events: List) void
-  -calculateSeparatorIndex() void
-  +getItemViewType(position: int) int
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
-  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
-  -navigateToEvent(v: View, event: Event, holder: NotificationAdapter.NotificationViewHolder) void
-  -fallbackManualNavigation(event: Event, holder: NotificationAdapter.NotificationViewHolder) void
-  +getItemCount() int
-  +getLastClickedPosition() int
-}
 class Notification {
   -eventTitle: String
   -notificationType: String
@@ -98,7 +88,17 @@ class Notification {
   +setReadStatus(readStatus: boolean) void
   +setUserNotificationId(userNotificationId: String) void
 }
-class NotificationAdapter.EmptyViewHolder
+class MyFirebaseMessagingService {
+  -TAG: String$
+  -CHANNEL_ID: String$
+  +onMessageReceived(remoteMessage: RemoteMessage) void
+  -sendSystemNotification(title: String, body: String) void
+  +onNewToken(token: String) void
+}
+class NotificationAdapter.OnItemClickListener {
+  +onItemClick(position: int)* void
+}
+<<interface>> NotificationAdapter.OnItemClickListener
 MyFirebaseMessagingService --|> FirebaseMessagingService
 NotificationAdapter --|> RecyclerView.Adapter
 NotificationAdapter.EmptyViewHolder --|> RecyclerView.ViewHolder
