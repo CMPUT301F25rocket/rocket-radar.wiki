@@ -1,5 +1,5 @@
 # Figma Screenshot
-<img alt="Screenshottable" src="https://github.com/user-attachments/assets/04845394-1c77-4f17-8037-0926be608011" />
+<img alt="ScreenshottableFinal" src="https://github.com/user-attachments/assets/23dfff0b-6d3c-4240-a9f2-fb823be140bf" />
 
 ## Figma Link
 https://www.figma.com/design/sV9teU2Pgnsu4BfKCZX0kD/CMPUT-301-Lottery-App?node-id=0-1&p=f&t=vMM4BazCHtPOC9Kk-0
