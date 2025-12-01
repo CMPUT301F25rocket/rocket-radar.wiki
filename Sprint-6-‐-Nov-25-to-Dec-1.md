@@ -15,6 +15,7 @@
 ### Matthew
 
 ### Laurie
+- Update full UML
 
 ## Sprint
 
@@ -27,4 +28,4 @@
 ### Matthew
 
 ### Laurie
-
+-Updated full UML
