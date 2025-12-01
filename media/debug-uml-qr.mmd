@@ -4,22 +4,49 @@ config:
   htmlLabels: false
 umlink:
   select:
-  - field: package
-    pattern: com.rocket.radar.qr
+    - field: package
+      pattern: com.rocket.radar.qr
 ---
+
 classDiagram
+direction LR
+
+%% ==========================================
+%% QR GENERATOR
+%% ==========================================
+
 class QRGenerator {
-  +formatLink(eventId: String)$ String
-  +generate(content: String)$ Bitmap
+    - Bitmap bitmap  <<annotated but unused instance field>>
+    + formatLink(String) : String
+    + generate(String) : Bitmap
 }
+%% citation: :contentReference[oaicite:0]{index=0}
+
+
+%% ==========================================
+%% QR DIALOG
+%% ==========================================
+
 class QRDialog {
-  +TAG: String$
-  -bitmap: Bitmap
-  -drawable: BitmapDrawable
-  -link: String
-  +onCreateDialog(savedInstanceState: Bundle) Dialog
-  -buttonClick(dialog: DialogInterface, which: int) void
-  -shareQrCode() void
+    - Bitmap bitmap
+    - BitmapDrawable drawable
+    - String link
+
+    + QRDialog(Context, String)
+    + onCreateDialog(Bundle) : Dialog
+    - buttonClick(DialogInterface,int)
+    - shareQrCode()
 }
-QRDialog --|> DialogFragment
-QRGenerator "1" --> "1" Bitmap : generates
+%% citation: :contentReference[oaicite:1]{index=1}
+
+
+%% ==========================================
+%% RELATIONSHIPS
+%% ==========================================
+
+QRDialog --> QRGenerator : "generates" 1..1
+QRDialog --> Bitmap : displays
+QRDialog --> BitmapDrawable : wraps bitmap
+QRDialog --> Intent : shares link via ACTION_SEND
+
+QRGenerator --> QrCode : encodes text to QR matrix

@@ -7,137 +7,213 @@ config:
   htmlLabels: false
 umlink:
   select:
-  - field: package
-    pattern: com.rocket.radar.eventmanagement
+    - field: package
+      pattern: com.rocket.radar.eventmanagement
 ---
+
 classDiagram
-class Time {
-  -hour: int
-  -minute: int
-  +getHour() int
-  +setHour(hour: int) void
-  +getMinute() int
-  +setMinute(minute: int) void
-  +toString() String
-  +compareTo(o: Time) int
-  +lessThan(o: Time) boolean
-  +compareTo(o: Object) int
-}
-class EventLotteryFragment {
-  -TAG: String$
-  -binding: ViewInputEventLotteryBinding
-  -viewModel: EventLotteryViewModel
-  -bottomSheetProvider: BottomSheetProvider
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -setupDateTimePickers() void
-  -setupInputListeners() void
-  +valid(inputFragment: InputFragment) boolean
-  +extract(builder: Event.Builder) Event.Builder
-  +onDestroyView() void
-}
-class Section {
-  GENERAL
-  LOTTERY
-  firstSection
-  lastSection
-  -VALUES: Section[]$
-  +values()$ Section[]
-  +valueOf(name: String)$ Section
-  +getTitle() String
-  +isGeneralValid(title: String, description: String) boolean
-  +isDatetimeValid(eventDate: Date, eventStartTime: Time, eventEndTime: Time) boolean
-  -values()$ Section[]
-}
-<<enumeration>> Section
-class EventLotteryViewModel {
-  -eventLotteryFragment: EventLotteryFragment
-  -dateFormatter: SimpleDateFormat
-  +hasWaitlistCapacity: MutableLiveData
-  +hasLocationRequirement: MutableLiveData
-  +waitlistCapacity: MutableLiveData
-  +eventCapacity: MutableLiveData
-  +eventDate: MutableLiveData
-  +eventStartTime: MutableLiveData
-  +eventEndTime: MutableLiveData
-  +registrationStartDate: MutableLiveData
-  +initialSelectionStartDate: MutableLiveData
-  +finalAttendeeSelectionDate: MutableLiveData
-  +waitlistCapacityDisplay() LiveData
-  +eventCapacityDisplay() LiveData
-  +eventDateDisplay() LiveData
-  +eventStartTimeDisplay() LiveData
-  +eventEndTimeDisplay() LiveData
-  +registrationStartDateDisplay() LiveData
-  +initialSelectionStartDateDisplay() LiveData
-  +finalAttendeeSelectionDateDisplay() LiveData
-}
-class EventGeneralFragment {
-  -TAG: String$
-  -binding: ViewInputEventGeneralBinding
-  -viewModel: EventGeneralViewModel
-  -pickMedia: ActivityResultLauncher
-  -googleMap: GoogleMap
-  -autocompleteFragment: AutocompleteSupportFragment
-  -activity: FragmentActivity
-  +onCreate(savedInstanceState: Bundle) void
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -updateMapLocation() void
-  -setupImagePicker() void
-  +valid(inputFragment: InputFragment) boolean
-  +extract(builder: Event.Builder) Event.Builder
-  +onDestroyView() void
-  +onMapReady(googleMap: GoogleMap) void
-}
-class CreateEventActivity {
-  +TAG: String$
-  ~binding: ActivityCreateEventBinding
-  -currentSection: MutableLiveData
-  ~eventRepository: EventRepository
-  -eventGeneralFragment: EventGeneralFragment
-  -eventLotteryFragment: EventLotteryFragment
-  -eventGeneralViewModel: EventGeneralViewModel
-  -eventLotteryViewModel: EventLotteryViewModel
-  -fragment: Fragment
-  #onCreate(savedInstanceState: Bundle) void
-  -navigateToSection(section: Section) void
-  +openCalendarBottomSheet(sink: MutableLiveData, view: View) void
-  +openTimeBottomSheet(sink: MutableLiveData, view: View) void
-  +onDestroy() void
-}
+direction LR
+
+%% =======================================
+%% Interfaces
+%% =======================================
+
 class BottomSheetProvider {
-  +openCalendarBottomSheet(sink: MutableLiveData, view: View)* void
-  +openTimeBottomSheet(sink: MutableLiveData, view: View)* void
+    <<interface>>
+    + openCalendarBottomSheet(MutableLiveData~Optional<Date>~, View)
+    + openTimeBottomSheet(MutableLiveData~Optional<Time>~, View)
 }
-<<interface>> BottomSheetProvider
-class EventGeneralViewModel {
-  -eventGeneralFragment: EventGeneralFragment
-  +title: MutableLiveData
-  +description: MutableLiveData
-  +tagline: MutableLiveData
-  +image: MutableLiveData
-  +locationLatitude: MutableLiveData
-  +locationLongitude: MutableLiveData
-  +locationName: MutableLiveData
-  +categories: MutableLiveData
-}
+%% citation: :contentReference[oaicite:0]{index=0}
+
 class InputFragment {
-  +valid(inputFragment: InputFragment)* boolean
-  +extract(builder: Event.Builder)* Event.Builder
+    <<interface>>
+    + valid(InputFragment) boolean
+    + extract(Event.Builder) Event.Builder
 }
-<<interface>> InputFragment
-CreateEventActivity --|> AppCompatActivity
-CreateEventActivity ..|> BottomSheetProvider
-EventGeneralFragment --|> Fragment
+%% citation: :contentReference[oaicite:1]{index=1}
+
+%% =======================================
+%% Core Activity
+%% =======================================
+
+class CreateEventActivity {
+    - ActivityCreateEventBinding binding
+    - MutableLiveData~Section~ currentSection
+    - EventRepository eventRepository
+    - EventGeneralFragment eventGeneralFragment
+    - EventLotteryFragment eventLotteryFragment
+    - EventGeneralViewModel eventGeneralViewModel
+    - EventLotteryViewModel eventLotteryViewModel
+    - Fragment fragment
+
+    + onCreate(Bundle)
+    + navigateToSection(Section)
+    + openCalendarBottomSheet(MutableLiveData~Optional<Date>~, View)
+    + openTimeBottomSheet(MutableLiveData~Optional<Time>~, View)
+    + onDestroy()
+}
+%% citation: :contentReference[oaicite:2]{index=2}
+
+CreateEventActivity ..|> BottomSheetProvider : implements
+
+%% =======================================
+%% Draft Events Screen
+%% =======================================
+
+class DraftEventsFragment {
+    - FragmentDraftEventsBinding binding
+    - ActivityResultLauncher<Intent> createEventLauncher
+    - CreateEventActivity createEventActivity
+
+    + onCreateView()
+    + onViewCreated()
+}
+%% citation: :contentReference[oaicite:3]{index=3}
+
+DraftEventsFragment --> CreateEventActivity : launches (1→1)
+
+%% =======================================
+%% General Section
+%% =======================================
+
+class EventGeneralFragment {
+    <<implements InputFragment>>
+    - ViewInputEventGeneralBinding binding
+    - EventGeneralViewModel viewModel
+    - ActivityResultLauncher<PickVisualMediaRequest> pickMedia
+    - GoogleMap googleMap
+    - AutocompleteSupportFragment autocompleteFragment
+
+    + onCreate()
+    + onCreateView()
+    + onViewCreated()
+    + valid(InputFragment) boolean
+    + extract(Event.Builder) Event.Builder
+    + onMapReady(GoogleMap)
+}
+%% citation: :contentReference[oaicite:4]{index=4}
+
 EventGeneralFragment ..|> InputFragment
-EventGeneralFragment ..|> OnMapReadyCallback
-EventGeneralViewModel "1" --* "1" Section : stores
-EventGeneralViewModel "1" --> "1" Section : changes
-EventGeneralViewModel --|> ViewModel
-EventLotteryFragment --|> Fragment
+
+class EventGeneralViewModel {
+    - EventGeneralFragment eventGeneralFragment
+    - Section section
+    - Section currentSection
+
+    + MutableLiveData<String> title
+    + MutableLiveData<String> description
+    + MutableLiveData<String> tagline
+    + MutableLiveData<Optional<Uri>> image
+    + MutableLiveData<Double> locationLatitude
+    + MutableLiveData<Double> locationLongitude
+    + MutableLiveData<String> locationName
+    + MutableLiveData<ArrayList<String>> categories
+}
+%% citation: :contentReference[oaicite:5]{index=5}
+
+EventGeneralFragment --> EventGeneralViewModel : 1 .. 1 (uses)
+EventGeneralViewModel --> Section : composes 1 .. 1
+
+%% =======================================
+%% Lottery Section
+%% =======================================
+
+class EventLotteryFragment {
+    <<implements InputFragment>>
+    - ViewInputEventLotteryBinding binding
+    - EventLotteryViewModel viewModel
+    - BottomSheetProvider bottomSheetProvider
+
+    + onCreateView()
+    + onViewCreated()
+    + valid(InputFragment) boolean
+    + extract(Event.Builder)
+}
+%% citation: :contentReference[oaicite:6]{index=6}
+
 EventLotteryFragment ..|> InputFragment
-EventLotteryViewModel "1" --* "1" Section : stores
-EventLotteryViewModel "1" --> "1" Section : changes
-EventLotteryViewModel --|> ViewModel
-Time ..|> Comparable
+EventLotteryFragment --> BottomSheetProvider : requires (1)
+
+class EventLotteryViewModel {
+    - EventLotteryFragment eventLotteryFragment
+    - Section section
+    - Section currentSection
+    - SimpleDateFormat dateFormatter
+
+    + MutableLiveData<Boolean> hasWaitlistCapacity
+    + MutableLiveData<Boolean> hasLocationRequirement
+    + MutableLiveData<Optional<Integer>> waitlistCapacity
+    + MutableLiveData<Optional<Integer>> eventCapacity
+
+    + MutableLiveData<Optional<Date>> eventDate
+    + MutableLiveData<Optional<Time>> eventStartTime
+    + MutableLiveData<Optional<Time>> eventEndTime
+
+    + MutableLiveData<Optional<Date>> registrationStartDate
+    + MutableLiveData<Optional<Date>> initialSelectionStartDate
+    + MutableLiveData<Optional<Date>> finalAttendeeSelectionDate
+
+    + waitlistCapacityDisplay() LiveData<String>
+    + eventCapacityDisplay() LiveData<String>
+    + eventDateDisplay() LiveData<String>
+    + eventStartTimeDisplay() LiveData<String>
+    + eventEndTimeDisplay() LiveData<String>
+    + registrationStartDateDisplay() LiveData<String>
+    + initialSelectionStartDateDisplay() LiveData<String>
+    + finalAttendeeSelectionDateDisplay() LiveData<String>
+}
+%% citation: :contentReference[oaicite:7]{index=7}
+
+EventLotteryFragment --> EventLotteryViewModel : 1 .. 1
+EventLotteryViewModel --> Section : composes 1 .. 1
+
+%% =======================================
+%% Supporting Types
+%% =======================================
+
+class Section {
+    <<enum>>
+    + GENERAL
+    + LOTTERY
+    + getTitle() String
+    + isGeneralValid(String,String)
+    + isDatetimeValid(Date,Time,Time)
+}
+%% citation: :contentReference[oaicite:8]{index=8}
+
+class Time {
+    - int hour
+    - int minute
+
+    + Time(int,int)
+    + Time()
+    + getHour()
+    + setHour(int)
+    + getMinute()
+    + setMinute(int)
+    + compareTo(Time)
+    + lessThan(Time)
+    + toString()
+}
+%% citation: :contentReference[oaicite:9]{index=9}
+
+%% =======================================
+%% Relationships to External Types (Event.Builder)
+%% =======================================
+
+EventGeneralFragment --> "1" Event.Builder : extract()
+EventLotteryFragment --> "1" Event.Builder : extract()
+
+%% =======================================
+%% Wizard Flow
+%% =======================================
+
+CreateEventActivity --> EventGeneralFragment : hosts (1→1)
+CreateEventActivity --> EventLotteryFragment : hosts (1→1)
+
+CreateEventActivity --> EventGeneralViewModel : watches (1→1)
+CreateEventActivity --> EventLotteryViewModel : watches (1→1)
+
+EventGeneralViewModel --> EventGeneralFragment : associates (1→1)
+EventLotteryViewModel --> EventLotteryFragment : associates (1→1)
+

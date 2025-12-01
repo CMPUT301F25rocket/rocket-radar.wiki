@@ -4,34 +4,59 @@ config:
   htmlLabels: false
 umlink:
   select:
-  - field: package
-    pattern: com.rocket.radar.loadingscreen
+    - field: package
+      pattern: com.rocket.radar.loadingscreen
 ---
+
 classDiagram
-class RadarView {
-  -gridPaint: Paint
-  -sweepPaint: Paint
-  -rotation: float
-  -matrix: Matrix
-  -height: int
-  -maxRadius: float
-  -isAnimating: boolean
-  -currentAlpha: int
-  -TARGET_ALPHA: int$
-  -FADE_SPEED: int$
-  -RADAR_COLOR: int$
-  -ANIMATION_SPEED: float$
-  -init() void
-  #onSizeChanged(w: int, h: int, oldw: int, oldh: int) void
-  #onDraw(canvas: Canvas) void
-  +startAnimation() void
-  +stopAnimation() void
-}
+direction LR
+
+%% =========================================
+%% Loading Manager
+%% =========================================
 class LoadingManager {
-  -overlayView: View
-  -loadingText: TextView
-  -radarView: RadarView
-  +show(message: String) void
-  +hide() void
+    - View overlayView
+    - TextView loadingText
+    - RadarView radarView
+
+    + LoadingManager(View)
+    + show(String)
+    + hide()
 }
-RadarView --|> View
+%% citation: :contentReference[oaicite:0]{index=0}
+
+%% =========================================
+%% RadarView (custom animation widget)
+%% =========================================
+class RadarView {
+    - Paint gridPaint
+    - Paint sweepPaint
+    - float rotation
+    - Matrix matrix
+    - int height
+    - float maxRadius
+    - boolean isAnimating
+    - int currentAlpha
+    - static int TARGET_ALPHA
+    - static int FADE_SPEED
+    - static int RADAR_COLOR
+    - static float ANIMATION_SPEED
+
+    + RadarView(Context)
+    + RadarView(Context,AttributeSet)
+    + RadarView(Context,AttributeSet,int)
+    - init()
+    + onSizeChanged(int,int,int,int)
+    + onDraw(Canvas)
+    + startAnimation()
+    + stopAnimation()
+}
+%% citation: :contentReference[oaicite:1]{index=1}
+
+%% =========================================
+%% Relationships
+%% =========================================
+
+LoadingManager --> RadarView : controls 1..1
+LoadingManager --> View : wraps
+LoadingManager --> TextView : updates text

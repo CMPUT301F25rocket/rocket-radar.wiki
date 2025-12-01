@@ -4,38 +4,96 @@ config:
   htmlLabels: false
 umlink:
   select:
-  - field: package
-    pattern: com.rocket.radar.login
+    - field: package
+      pattern: com.rocket.radar.login
 ---
+
 classDiagram
-class LoginCriteriaFragment {
-  -button_back: ImageButton
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-}
-class LoginStartScanningFragment {
-  -button_continue: Button
-  -TAG: String$
-  -username: String
-  -email: String
-  -phoneNumber: String
-  -deviceId: String
-  -uid: String
-  -profileViewModel: ProfileViewModel
-  -mAuth: FirebaseAuth
-  -isObserverInitialized: boolean
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  -setupUI(view: View) void
-  +onResume() void
-  -updateOrCreateUser() void
-  -saveProfile(uid: String) void
-}
+direction LR
+
+%% =====================================
+%% LOGIN VIEW (ENTRY SCREEN)
+%% =====================================
+
 class LoginViewFragment {
-  ~mAuth: FirebaseAuth
-  -button_start_scanning: Button
-  -button_criteria: Button
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
+    - FirebaseAuth mAuth
+    - Button button_start_scanning
+    - Button button_criteria
+
+    + onCreateView(LayoutInflater,ViewGroup,Bundle) View
+    + onViewCreated(View,Bundle)
 }
-LoginCriteriaFragment --|> Fragment
-LoginStartScanningFragment --|> Fragment
-LoginViewFragment --|> Fragment
+%% citation: :contentReference[oaicite:0]{index=0}
+
+LoginViewFragment --> LoginStartScanningFragment : navigates
+LoginViewFragment --> LoginCriteriaFragment : navigates
+
+
+%% =====================================
+%% LOGIN CRITERIA SCREEN
+%% =====================================
+
+class LoginCriteriaFragment {
+    - ImageButton button_back
+
+    + onCreateView(LayoutInflater,ViewGroup,Bundle) View
+}
+%% citation: :contentReference[oaicite:1]{index=1}
+
+LoginCriteriaFragment --> LoginViewFragment : navigateUp()
+
+
+%% =====================================
+%% LOGIN — USER INPUT & ANONYMOUS SIGN-IN
+%% =====================================
+
+class LoginStartScanningFragment {
+    - Button button_continue
+    - String username
+    - String email
+    - String phoneNumber
+    - String deviceId
+    - String uid
+    - ProfileViewModel profileViewModel
+    - FirebaseAuth mAuth
+    - boolean isObserverInitialized
+
+    + onCreateView(LayoutInflater,ViewGroup,Bundle) View
+    - setupUI(View)
+    + onResume()
+    - updateOrCreateUser()
+    - saveProfile(String)
+}
+%% citation: :contentReference[oaicite:2]{index=2}
+
+LoginStartScanningFragment --> ProfileViewModel : updates profile
+LoginStartScanningFragment --> FirebaseAuth : signs in anonymously
+LoginStartScanningFragment --> LoginViewFragment : back nav via system
+LoginStartScanningFragment --> EventListFragment : navigates on success
+
+
+%% =====================================
+%% VIEWMODEL & PROFILE RELATIONS
+%% =====================================
+
+class ProfileViewModel {
+    <<external>>
+}
+
+class ProfileModel {
+    <<external>>
+}
+
+LoginStartScanningFragment --> ProfileModel : creates default profile
+
+
+%% =====================================
+%% NAVIGATION RELATIONSHIPS
+%% =====================================
+
+LoginViewFragment --> LoginStartScanningFragment : "Start Scanning"
+LoginViewFragment --> LoginCriteriaFragment : "View Criteria"
+
+LoginStartScanningFragment --> EventListFragment : "navigate_to_event_list"
+
+
