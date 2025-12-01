@@ -8,33 +8,6 @@ umlink:
     pattern: com.rocket.radar.profile
 ---
 classDiagram
-class InputValidator {
-  +isValidEmail(email: String)$ boolean
-  +isValidPhone(phone: String)$ boolean
-  +cleanText(field: TextInputEditText)$ String
-}
-class ProfileFragment {
-  -accountSettingsButton: ImageButton
-  -criteriaButton: MaterialButton
-  -profileName: TextView
-  -profileViewModel: ProfileViewModel
-  -currentUserProfile: ProfileModel
-  -myEventRecyclerView: RecyclerView
-  -adapter: EventAdapter
-  -historyAdapter: EventHistoryAdapter
-  -toggleGroup: MaterialButtonToggleGroup
-  -allEvents: List
-  -displayedEvents: List
-  -eventRepository: EventRepository
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -setupToggleListener() void
-  -observeUserProfile() void
-  -observeEvents() void
-  -filterAndDisplayEvents() void
-  +onEventClick(position: int, itemView: View) void
-  +onResume() void
-}
 class ProfileViewModel {
   -TAG: String$
   -db: FirebaseFirestore
@@ -52,11 +25,6 @@ class ProfileViewModel {
   +updateLastLogin(uid: String) void
   #onCleared() void
 }
-class ProfileRepository.ReadCallback {
-  +onProfileLoaded(profile: ProfileModel)* void
-  +onError(e: Exception)* void
-}
-<<interface>> ProfileRepository.ReadCallback
 class ProfileModel {
   -uid: String
   -name: String
@@ -110,6 +78,60 @@ class ProfileModel {
   +removeOnMyEventId(eventId: String) void
   +clearOnWaitlistEventIds() void
 }
+class ProfileFragment {
+  -accountSettingsButton: ImageButton
+  -criteriaButton: MaterialButton
+  -profileName: TextView
+  -profileViewModel: ProfileViewModel
+  -currentUserProfile: ProfileModel
+  -myEventRecyclerView: RecyclerView
+  -adapter: EventAdapter
+  -historyAdapter: EventHistoryAdapter
+  -toggleGroup: MaterialButtonToggleGroup
+  -allEvents: List
+  -displayedEvents: List
+  -eventRepository: EventRepository
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -setupToggleListener() void
+  -observeUserProfile() void
+  -observeEvents() void
+  -filterAndDisplayEvents() void
+  +onEventClick(position: int, itemView: View) void
+  +onResume() void
+}
+class ProfileRepository {
+  -TAG: String$
+  -db: FirebaseFirestore
+  +readProfile(uid: String, callback: ProfileRepository.ReadCallback) void
+  +writeProfile(profile: ProfileModel, callback: ProfileRepository.WriteCallback) void
+  +deleteAccount(user: FirebaseUser, profile: ProfileModel, callback: ProfileRepository.WriteCallback) void
+  +addEventIdToWaitlist(uid: String, eventId: String, callback: ProfileRepository.WriteCallback) void
+  +addEventIdToMyEvent(uid: String, eventId: String, callback: ProfileRepository.WriteCallback) void
+  +updateLastLogin(uid: String) void
+  +updateUserProfileLocation(uid: String, location: GeoPoint) void
+  +updateUserInvitedList(uid: String, eventId: String) void
+}
+class InputValidator {
+  +isValidEmail(email: String)$ boolean
+  +isValidPhone(phone: String)$ boolean
+  +cleanText(field: TextInputEditText)$ String
+}
+class ProfileRepository.ReadCallback {
+  +onProfileLoaded(profile: ProfileModel)* void
+  +onError(e: Exception)* void
+}
+<<interface>> ProfileRepository.ReadCallback
+class ProfileModel.UserRole {
+  ENTRANT
+  ORGANIZER
+  ADMIN
+  -VALUES: ProfileModel.UserRole[]$
+  +values()$ ProfileModel.UserRole[]
+  +valueOf(name: String)$ ProfileModel.UserRole
+  -values()$ ProfileModel.UserRole[]
+}
+<<enumeration>> ProfileModel.UserRole
 class ProfileRepository.WriteCallback {
   +onSuccess()* void
   +onError(e: Exception)* void
@@ -130,28 +152,6 @@ class AccountSettingsFragment {
   -uid: String
   +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
   +confirmAccountDelete() void
-}
-class ProfileModel.UserRole {
-  ENTRANT
-  ORGANIZER
-  ADMIN
-  -VALUES: ProfileModel.UserRole[]$
-  +values()$ ProfileModel.UserRole[]
-  +valueOf(name: String)$ ProfileModel.UserRole
-  -values()$ ProfileModel.UserRole[]
-}
-<<enumeration>> ProfileModel.UserRole
-class ProfileRepository {
-  -TAG: String$
-  -db: FirebaseFirestore
-  +readProfile(uid: String, callback: ProfileRepository.ReadCallback) void
-  +writeProfile(profile: ProfileModel, callback: ProfileRepository.WriteCallback) void
-  +deleteAccount(user: FirebaseUser, profile: ProfileModel, callback: ProfileRepository.WriteCallback) void
-  +addEventIdToWaitlist(uid: String, eventId: String, callback: ProfileRepository.WriteCallback) void
-  +addEventIdToMyEvent(uid: String, eventId: String, callback: ProfileRepository.WriteCallback) void
-  +updateLastLogin(uid: String) void
-  +updateUserProfileLocation(uid: String, location: GeoPoint) void
-  +updateUserInvitedList(uid: String, eventId: String) void
 }
 AccountSettingsFragment --|> Fragment
 ProfileFragment --|> Fragment
