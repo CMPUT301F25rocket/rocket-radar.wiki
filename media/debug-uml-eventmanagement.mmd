@@ -11,6 +11,30 @@ umlink:
     pattern: com.rocket.radar.eventmanagement
 ---
 classDiagram
+class InputFragment {
+  +valid(inputFragment: InputFragment)* boolean
+  +extract(builder: Event.Builder)* Event.Builder
+}
+<<interface>> InputFragment
+class BottomSheetProvider {
+  +openCalendarBottomSheet(sink: MutableLiveData, view: View)* void
+  +openTimeBottomSheet(sink: MutableLiveData, view: View)* void
+}
+<<interface>> BottomSheetProvider
+class Section {
+  GENERAL
+  LOTTERY
+  firstSection
+  lastSection
+  -VALUES: Section[]$
+  +values()$ Section[]
+  +valueOf(name: String)$ Section
+  +getTitle() String
+  +isGeneralValid(title: String, description: String) boolean
+  +isDatetimeValid(eventDate: Date, eventStartTime: Time, eventEndTime: Time) boolean
+  -values()$ Section[]
+}
+<<enumeration>> Section
 class EventGeneralViewModel {
   -eventGeneralFragment: EventGeneralFragment
   +title: MutableLiveData
@@ -22,11 +46,6 @@ class EventGeneralViewModel {
   +locationName: MutableLiveData
   +categories: MutableLiveData
 }
-class BottomSheetProvider {
-  +openCalendarBottomSheet(sink: MutableLiveData, view: View)* void
-  +openTimeBottomSheet(sink: MutableLiveData, view: View)* void
-}
-<<interface>> BottomSheetProvider
 class EventLotteryFragment {
   -TAG: String$
   -binding: ViewInputEventLotteryBinding
@@ -91,32 +110,6 @@ class Time {
   +lessThan(o: Time) boolean
   +compareTo(o: Object) int
 }
-class InputFragment {
-  +valid(inputFragment: InputFragment)* boolean
-  +extract(builder: Event.Builder)* Event.Builder
-}
-<<interface>> InputFragment
-class DraftEventsFragment {
-  ~binding: FragmentDraftEventsBinding
-  -createEventLauncher: ActivityResultLauncher
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  +onDestroy() void
-}
-class Section {
-  GENERAL
-  LOTTERY
-  firstSection
-  lastSection
-  -VALUES: Section[]$
-  +values()$ Section[]
-  +valueOf(name: String)$ Section
-  +getTitle() String
-  +isGeneralValid(title: String, description: String) boolean
-  +isDatetimeValid(eventDate: Date, eventStartTime: Time, eventEndTime: Time) boolean
-  -values()$ Section[]
-}
-<<enumeration>> Section
 class CreateEventActivity {
   +TAG: String$
   ~binding: ActivityCreateEventBinding
@@ -135,8 +128,6 @@ class CreateEventActivity {
 }
 CreateEventActivity --|> AppCompatActivity
 CreateEventActivity ..|> BottomSheetProvider
-DraftEventsFragment "1" --> "1" CreateEventActivity : starts
-DraftEventsFragment --|> Fragment
 EventGeneralFragment --|> Fragment
 EventGeneralFragment ..|> InputFragment
 EventGeneralFragment ..|> OnMapReadyCallback

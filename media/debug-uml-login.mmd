@@ -25,16 +25,16 @@ class LoginStartScanningFragment {
   -updateOrCreateUser() void
   -saveProfile(uid: String) void
 }
+class LoginCriteriaFragment {
+  -button_back: ImageButton
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+}
 class LoginViewFragment {
   ~mAuth: FirebaseAuth
   -button_start_scanning: Button
   -button_criteria: Button
   +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
   +onViewCreated(view: View, savedInstanceState: Bundle) void
-}
-class LoginCriteriaFragment {
-  -button_back: ImageButton
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
 }
 LoginCriteriaFragment --|> Fragment
 LoginStartScanningFragment --|> Fragment
