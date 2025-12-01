@@ -16,6 +16,267 @@ class EventHistoryAdapter.OnEventListener {
   +onEventClick(position: int, itemView: View)* void
 }
 <<interface>> EventHistoryAdapter.OnEventListener
+class EventRepository.CancelledLocationsCallback {
+  +onCancelledLocationsFetched(locations: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.CancelledLocationsCallback
+class OrganizerEntrantsFragment {
+  -ARG_EVENT: String$
+  -TAG: String$
+  -googleMap: GoogleMap
+  -bottomSheetBehavior: BottomSheetBehavior
+  -TUPLE_NAME_KEY: String$
+  -entrantsListView: ListView
+  -entrantsAdapter: SimpleAdapter
+  -currentEntrants: ArrayList
+  -event: Event
+  -eventRepository: EventRepository
+  -notificationRepository: NotificationRepository
+  -profileRepository: ProfileRepository
+  -Csv: CsvUtils
+  -waitlistActions: LinearLayout
+  -invitedActions: LinearLayout
+  -selectedActions: LinearLayout
+  -cancelledActions: LinearLayout
+  -sendNotificationDialog: MaterialCardView
+  -dialogScrim: View
+  -notificationTitleInput: EditText
+  -notificationBodyInput: EditText
+  -tabs: TabLayout
+  -allEntrantsList: ArrayList
+  -filteredEntrantsList: ArrayList
+  -userMarkers: Map
+  -bottomSheet: MaterialCardView
+  +newInstance(event: Event)$ OrganizerEntrantsFragment
+  +onCreate(savedInstanceState: Bundle) void
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  +onResume() void
+  +onStop() void
+  +onMapReady(map: GoogleMap) void
+  -fetchAndDisplayWaitlistLocations() void
+  -filterAndDisplayEntrants(tab: TabLayout.Tab) void
+  -updateEntrantName(userId: String, name: String) void
+  -getStatusStringForTab(tab: TabLayout.Tab) String
+  -onEntrantListItemClick(userId: String) void
+  -setupBottomSheet(view: View) void
+  -setupActionBars() void
+  -setupTabs(view: View) void
+  -setupButtons(view: View) void
+  -updateActionButtons(tab: TabLayout.Tab) void
+  -setupDialog(view: View) void
+  -showSendNotificationDialog(show: boolean) void
+  -getGroupFieldForCurrentTab() String
+  -getGroupForCurrentTab() String
+}
+class EventRepository.WaitlistEntrantsCallback {
+  +onWaitlistEntrantsFetched(userIds: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.WaitlistEntrantsCallback
+class FilterEventsFragment {
+  -cancelButton: Button
+  -confirmButton: Button
+  -calendarView: CalendarView
+  -filterModel: FilterModel
+  -chipGroup: ChipGroup
+  -dateSelected: boolean
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+}
+class EventAdapter.OnEventListener {
+  +onEventClick(position: int, itemView: View)* void
+}
+<<interface>> EventAdapter.OnEventListener
+class FilterModel {
+  -filters: MutableLiveData
+  -date: MutableLiveData
+  +getFilters() LiveData
+  +getDate() LiveData
+  +setFilters(filters: ArrayList) void
+  +setDate(date: Date) void
+}
+class EventRepository.UserLocationCallback {
+  +onLocationFetched(location: GeoPoint)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.UserLocationCallback
+class EventRepository.WaitlistSizeListener {
+  +onSizeReceived(size: int)* void
+  +onWaitlistEntrantsFetched(userIds: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.WaitlistSizeListener
+class EventRepository.CancelledSizeListener {
+  +onSizeReceived(size: int)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.CancelledSizeListener
+class EventRepository.InvitedSizeListener {
+  +onSizeReceived(size: int)* void
+  +onInvitedEntrantsFetched(userIds: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.InvitedSizeListener
+class EventRepository.UserLocationFromSelectedCallback {
+  +onLocationFetched(location: GeoPoint)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.UserLocationFromSelectedCallback
+class EventRepository.UserLocationFromInvitedCallback {
+  +onLocationFetched(location: GeoPoint)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.UserLocationFromInvitedCallback
+class EventHistoryAdapter.MyViewHolder {
+  ~eventImage: ImageView
+  ~eventTitle: TextView
+  ~tagline: TextView
+  ~date: TextView
+  ~status: TextView
+  ~onEventListener: EventHistoryAdapter.OnEventListener
+  +onClick(v: View) void
+}
+class EventHistoryAdapter {
+  ~context: Context
+  ~eventList: List
+  -currentUserProfile: ProfileModel
+  -onEventListener: EventHistoryAdapter.OnEventListener
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) EventHistoryAdapter.MyViewHolder
+  +onBindViewHolder(holder: EventHistoryAdapter.MyViewHolder, position: int) void
+  +getItemCount() int
+  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
+}
+class EventAdapter {
+  ~context: Context
+  ~eventList: List
+  -onEventListener: EventAdapter.OnEventListener
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) EventAdapter.MyViewHolder
+  +onBindViewHolder(holder: EventAdapter.MyViewHolder, position: int) void
+  +getItemCount() int
+  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
+}
+class Event.Builder {
+  -event: Event
+  +title(title: String) Event.Builder
+  +description(description: String) Event.Builder
+  +tagline(tagline: String) Event.Builder
+  +categories(categories: List) Event.Builder
+  +bannerImage(bitmap: Bitmap) Event.Builder
+  +waitlistCapacity(capacity: Optional) Event.Builder
+  +eventCapacity(capacity: int) Event.Builder
+  +eventStartDate(date: Date) Event.Builder
+  +eventEndDate(date: Date) Event.Builder
+  +eventStartTime(time: Time) Event.Builder
+  +eventEndTime(time: Time) Event.Builder
+  +registrationStartDate(date: Date) Event.Builder
+  +initialSelectionStartDate(date: Date) Event.Builder
+  +finalSelectionDate(date: Date) Event.Builder
+  +location(geoPoint: GeoPoint, name: String) Event.Builder
+  +requireLocation(require: boolean) Event.Builder
+  +build() Event
+}
+class EventListFragment {
+  -ARG_EVENT: String$
+  -eventRecyclerView: RecyclerView
+  -adapter: EventAdapter
+  -displayedEvents: List
+  -allEvents: List
+  -eventRepository: EventRepository
+  -profileViewModel: ProfileViewModel
+  -currentUserProfile: ProfileModel
+  -notificationButton: Button
+  -toggleGroup: MaterialButtonToggleGroup
+  -notificationBadge: TextView
+  -notificationRepository: NotificationRepository
+  -filterButton: Button
+  -categories: List
+  -chipGroup: ChipGroup
+  -selectedFilters: ArrayList
+  -filterModel: FilterModel
+  +newInstance(event: Event)$ EventListFragment
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -observeEvents() void
+  -observeUserProfile() void
+  -updateNotificationButtonUI(profile: ProfileModel) void
+  -observeUnreadNotifications() void
+  -setupToggleListener() void
+  -filterAndDisplayEvents() void
+  +onEventClick(position: int, itemView: View) void
+  +onResume() void
+}
+class EventRepository.InvitedEntrantsCallback {
+  +onInvitedEntrantsFetched(userIds: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.InvitedEntrantsCallback
+class EventRepository.SingleEventListener {
+  +onEventLoaded(event: Event)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.SingleEventListener
+class CsvUtils {
+  +exportToCsv(context: Context, entrantNames: List, filename: String)$ void
+  -shareFile(context: Context, file: File)$ void
+}
+class EventRepository.CancelledEntrantsCallback {
+  +onCancelledEntrantsFetched(userIds: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.CancelledEntrantsCallback
+class EventAdapter.MyViewHolder {
+  ~eventImage: ImageView
+  ~eventTitle: TextView
+  ~tagline: TextView
+  ~date: TextView
+  ~onEventListener: EventAdapter.OnEventListener
+  +onClick(v: View) void
+}
+class EventRepository.AttendingEntrantsCallback {
+  +AttendingEntrantsFetched(userIds: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.AttendingEntrantsCallback
+class EventRepository.SelectedLocationsCallback {
+  +onSelectedLocationsFetched(locations: List)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.SelectedLocationsCallback
+class EventRepository.UserLocationFromCancelledCallback {
+  +onLocationFetched(location: GeoPoint)* void
+  +onError(e: Exception)* void
+}
+<<interface>> EventRepository.UserLocationFromCancelledCallback
+class EventViewFragment {
+  +TAG: String$
+  -ARG_EVENT: String$
+  -ARG_IS_ORGANIZER: String$
+  -event: Event
+  -profileViewModel: ProfileViewModel
+  -eventRepo: EventRepository
+  -lottery: LotteryLogic
+  -isOrganizer: boolean
+  -pickMedia: ActivityResultLauncher
+  -eventImageView: ImageView
+  -statusBarImage: ImageView
+  -adminModeManager: AdminModeManager
+  +newInstance(event: Event)$ EventViewFragment
+  +newInstance(event: Event, isOrganizer: boolean)$ EventViewFragment
+  +onCreate(savedInstanceState: Bundle) void
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  +onResume() void
+  +onStop() void
+  -navigateBack() void
+  -handleJoinLeaveWaitlist() void
+  -updateWaitlistButton(button: Button, profile: ProfileModel) void
+  -isOnWaitlist(profile: ProfileModel) boolean
+  -updateEventBannerImage(uri: Uri) void
+}
 class EventRepository {
   -TAG: String$
   -firestore: FirebaseFirestore$
@@ -49,116 +310,6 @@ class EventRepository {
   +getUserLocationFromSelected(userId: String, eventId: String, callback: EventRepository.UserLocationFromSelectedCallback) void
   +getSelectedLocations(eventId: String, callback: EventRepository.SelectedLocationsCallback) void
 }
-class EventViewFragment {
-  +TAG: String$
-  -ARG_EVENT: String$
-  -ARG_IS_ORGANIZER: String$
-  -event: Event
-  -profileViewModel: ProfileViewModel
-  -eventRepo: EventRepository
-  -lottery: LotteryLogic
-  -isOrganizer: boolean
-  -pickMedia: ActivityResultLauncher
-  -eventImageView: ImageView
-  -statusBarImage: ImageView
-  -adminModeManager: AdminModeManager
-  +newInstance(event: Event)$ EventViewFragment
-  +newInstance(event: Event, isOrganizer: boolean)$ EventViewFragment
-  +onCreate(savedInstanceState: Bundle) void
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  +onResume() void
-  +onStop() void
-  -navigateBack() void
-  -handleJoinLeaveWaitlist() void
-  -updateWaitlistButton(button: Button, profile: ProfileModel) void
-  -isOnWaitlist(profile: ProfileModel) boolean
-  -updateEventBannerImage(uri: Uri) void
-}
-class CsvUtils {
-  +exportToCsv(context: Context, entrantNames: List, filename: String)$ void
-  -shareFile(context: Context, file: File)$ void
-}
-class EventAdapter.OnEventListener {
-  +onEventClick(position: int, itemView: View)* void
-}
-<<interface>> EventAdapter.OnEventListener
-class FilterModel {
-  -filters: MutableLiveData
-  -date: MutableLiveData
-  +getFilters() LiveData
-  +getDate() LiveData
-  +setFilters(filters: ArrayList) void
-  +setDate(date: Date) void
-}
-class EventRepository.AttendingEntrantsCallback {
-  +AttendingEntrantsFetched(userIds: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.AttendingEntrantsCallback
-class Event.Builder {
-  -event: Event
-  +title(title: String) Event.Builder
-  +description(description: String) Event.Builder
-  +tagline(tagline: String) Event.Builder
-  +categories(categories: List) Event.Builder
-  +bannerImage(bitmap: Bitmap) Event.Builder
-  +waitlistCapacity(capacity: Optional) Event.Builder
-  +eventCapacity(capacity: int) Event.Builder
-  +eventStartDate(date: Date) Event.Builder
-  +eventEndDate(date: Date) Event.Builder
-  +eventStartTime(time: Time) Event.Builder
-  +eventEndTime(time: Time) Event.Builder
-  +registrationStartDate(date: Date) Event.Builder
-  +initialSelectionStartDate(date: Date) Event.Builder
-  +finalSelectionDate(date: Date) Event.Builder
-  +location(geoPoint: GeoPoint, name: String) Event.Builder
-  +requireLocation(require: boolean) Event.Builder
-  +build() Event
-}
-class EventRepository.UserLocationFromInvitedCallback {
-  +onLocationFetched(location: GeoPoint)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.UserLocationFromInvitedCallback
-class EventRepository.InvitedSizeListener {
-  +onSizeReceived(size: int)* void
-  +onInvitedEntrantsFetched(userIds: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.InvitedSizeListener
-class EventRepository.WaitlistLocationsCallback {
-  +onWaitlistLocationsFetched(locations: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.WaitlistLocationsCallback
-class EventHistoryAdapter.MyViewHolder {
-  ~eventImage: ImageView
-  ~eventTitle: TextView
-  ~tagline: TextView
-  ~date: TextView
-  ~status: TextView
-  ~onEventListener: EventHistoryAdapter.OnEventListener
-  +onClick(v: View) void
-}
-class EventRepository.InvitedLocationsCallback {
-  +onInvitedLocationsFetched(locations: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.InvitedLocationsCallback
-class EventAdapter.MyViewHolder {
-  ~eventImage: ImageView
-  ~eventTitle: TextView
-  ~tagline: TextView
-  ~date: TextView
-  ~onEventListener: EventAdapter.OnEventListener
-  +onClick(v: View) void
-}
-class EventRepository.CancelledLocationsCallback {
-  +onCancelledLocationsFetched(locations: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.CancelledLocationsCallback
 class Event {
   +allEventCategories: List$
   -eventId: String
@@ -239,167 +390,16 @@ class Event {
   +getEventAttendingIds() ArrayList
   +getEventCancelledIds() ArrayList
 }
-class EventListFragment {
-  -ARG_EVENT: String$
-  -eventRecyclerView: RecyclerView
-  -adapter: EventAdapter
-  -displayedEvents: List
-  -allEvents: List
-  -eventRepository: EventRepository
-  -profileViewModel: ProfileViewModel
-  -currentUserProfile: ProfileModel
-  -notificationButton: Button
-  -toggleGroup: MaterialButtonToggleGroup
-  -notificationBadge: TextView
-  -notificationRepository: NotificationRepository
-  -filterButton: Button
-  -categories: List
-  -chipGroup: ChipGroup
-  -selectedFilters: ArrayList
-  -filterModel: FilterModel
-  +newInstance(event: Event)$ EventListFragment
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -observeEvents() void
-  -observeUserProfile() void
-  -updateNotificationButtonUI(profile: ProfileModel) void
-  -observeUnreadNotifications() void
-  -setupToggleListener() void
-  -filterAndDisplayEvents() void
-  +onEventClick(position: int, itemView: View) void
-  +onResume() void
-}
-class EventRepository.InvitedEntrantsCallback {
-  +onInvitedEntrantsFetched(userIds: List)* void
+class EventRepository.WaitlistLocationsCallback {
+  +onWaitlistLocationsFetched(locations: List)* void
   +onError(e: Exception)* void
 }
-<<interface>> EventRepository.InvitedEntrantsCallback
-class EventRepository.UserLocationCallback {
-  +onLocationFetched(location: GeoPoint)* void
+<<interface>> EventRepository.WaitlistLocationsCallback
+class EventRepository.InvitedLocationsCallback {
+  +onInvitedLocationsFetched(locations: List)* void
   +onError(e: Exception)* void
 }
-<<interface>> EventRepository.UserLocationCallback
-class EventRepository.WaitlistSizeListener {
-  +onSizeReceived(size: int)* void
-  +onWaitlistEntrantsFetched(userIds: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.WaitlistSizeListener
-class OrganizerEntrantsFragment {
-  -ARG_EVENT: String$
-  -TAG: String$
-  -googleMap: GoogleMap
-  -bottomSheetBehavior: BottomSheetBehavior
-  -TUPLE_NAME_KEY: String$
-  -entrantsListView: ListView
-  -entrantsAdapter: SimpleAdapter
-  -currentEntrants: ArrayList
-  -event: Event
-  -eventRepository: EventRepository
-  -notificationRepository: NotificationRepository
-  -profileRepository: ProfileRepository
-  -Csv: CsvUtils
-  -waitlistActions: LinearLayout
-  -invitedActions: LinearLayout
-  -selectedActions: LinearLayout
-  -cancelledActions: LinearLayout
-  -sendNotificationDialog: MaterialCardView
-  -dialogScrim: View
-  -notificationTitleInput: EditText
-  -notificationBodyInput: EditText
-  -tabs: TabLayout
-  -allEntrantsList: ArrayList
-  -filteredEntrantsList: ArrayList
-  -userMarkers: Map
-  -bottomSheet: MaterialCardView
-  +newInstance(event: Event)$ OrganizerEntrantsFragment
-  +onCreate(savedInstanceState: Bundle) void
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  +onResume() void
-  +onStop() void
-  +onMapReady(map: GoogleMap) void
-  -fetchAndDisplayWaitlistLocations() void
-  -filterAndDisplayEntrants(tab: TabLayout.Tab) void
-  -updateEntrantName(userId: String, name: String) void
-  -getStatusStringForTab(tab: TabLayout.Tab) String
-  -onEntrantListItemClick(userId: String) void
-  -setupBottomSheet(view: View) void
-  -setupActionBars() void
-  -setupTabs(view: View) void
-  -setupButtons(view: View) void
-  -updateActionButtons(tab: TabLayout.Tab) void
-  -setupDialog(view: View) void
-  -showSendNotificationDialog(show: boolean) void
-  -getGroupFieldForCurrentTab() String
-  -getGroupForCurrentTab() String
-}
-class EventAdapter {
-  ~context: Context
-  ~eventList: List
-  -onEventListener: EventAdapter.OnEventListener
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) EventAdapter.MyViewHolder
-  +onBindViewHolder(holder: EventAdapter.MyViewHolder, position: int) void
-  +getItemCount() int
-  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
-}
-class EventRepository.WaitlistEntrantsCallback {
-  +onWaitlistEntrantsFetched(userIds: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.WaitlistEntrantsCallback
-class EventRepository.CancelledSizeListener {
-  +onSizeReceived(size: int)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.CancelledSizeListener
-class EventRepository.CancelledEntrantsCallback {
-  +onCancelledEntrantsFetched(userIds: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.CancelledEntrantsCallback
-class EventHistoryAdapter {
-  ~context: Context
-  ~eventList: List
-  -currentUserProfile: ProfileModel
-  -onEventListener: EventHistoryAdapter.OnEventListener
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) EventHistoryAdapter.MyViewHolder
-  +onBindViewHolder(holder: EventHistoryAdapter.MyViewHolder, position: int) void
-  +getItemCount() int
-  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
-}
-class EventRepository.SingleEventListener {
-  +onEventLoaded(event: Event)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.SingleEventListener
-class FilterEventsFragment {
-  -cancelButton: Button
-  -confirmButton: Button
-  -calendarView: CalendarView
-  -filterModel: FilterModel
-  -chipGroup: ChipGroup
-  -dateSelected: boolean
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-}
-class EventRepository.UserLocationFromCancelledCallback {
-  +onLocationFetched(location: GeoPoint)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.UserLocationFromCancelledCallback
-class EventRepository.SelectedLocationsCallback {
-  +onSelectedLocationsFetched(locations: List)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.SelectedLocationsCallback
-class EventRepository.UserLocationFromSelectedCallback {
-  +onLocationFetched(location: GeoPoint)* void
-  +onError(e: Exception)* void
-}
-<<interface>> EventRepository.UserLocationFromSelectedCallback
+<<interface>> EventRepository.InvitedLocationsCallback
 Event ..|> Serializable
 EventAdapter --|> RecyclerView.Adapter
 EventAdapter.MyViewHolder --|> RecyclerView.ViewHolder
