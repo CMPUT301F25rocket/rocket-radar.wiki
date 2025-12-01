@@ -8,47 +8,6 @@ umlink:
     pattern: com.rocket.radar.admin
 ---
 classDiagram
-class AdminRepository {
-  -db: FirebaseFirestore
-  +getAllUsers(listener: AdminRepository.OnCompleteListener) void
-  +deleteUser(profile: ProfileModel, callback: AdminRepository.DeleteUserCallback) void
-  +removeUserFromAllEvents(uid: String, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
-  +updateUserRole(profile: ProfileModel, role: ProfileModel.UserRole, callback: AdminRepository.updateCallback) void
-  +deleteEvent(eventId: String, callback: AdminRepository.DeleteEventCallback) void
-  -deleteEventSubcollections(eventId: String, onSuccess: Runnable, onError: AdminRepository.OnErrorCallback) void
-  -removeEventFromAllUsers(eventId: String, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
-  -removeNotificationsAboutEvent(eventId: String, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
-  -deleteUserEvents(uid: String, eventIds: ArrayList, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
-  -sendRoleChangeNotification(userId: String, newRole: ProfileModel.UserRole) void
-  -sendEventDeletedNotification(eventId: String, eventTitle: String) void
-  -sendNotificationToUsers(eventId: String, eventTitle: String, userIds: ArrayList) void
-  +cleanupNotifications() void
-}
-class AdminModeManager {
-  -PREFS_NAME: String$
-  -KEY_ADMIN_MODE: String$
-  -TAG: String$
-  -instance: AdminModeManager$
-  -prefs: SharedPreferences
-  -adminModeLiveData: MutableLiveData
-  -db: FirebaseFirestore
-  -auth: FirebaseAuth
-  -userDocListener: DocumentReference
-  -navController: NavController
-  -context: Context
-  +getInstance(context: Context)$ AdminModeManager
-  +setNavController(navController: NavController) void
-  +startMonitoringAdminStatus() void
-  +stopMonitoringAdminStatus() void
-  -handleAdminPermissionsRevoked() void
-  +isAdminModeOn() boolean
-  +setAdminModeOn(on: boolean) void
-  +getAdminModeLiveData() LiveData
-}
-class AdminRepository.OnCompleteListener {
-  +onComplete(result: Object)* void
-}
-<<interface>> AdminRepository.OnCompleteListener
 class AllNotificationsFragment {
   -notificationRecyclerView: RecyclerView
   -emptyNotificationsTextView: TextView
@@ -67,6 +26,25 @@ class AllNotificationsFragment {
   +onDestroyView() void
   +onResume() void
 }
+class AdminRepository.DeleteUserCallback {
+  +onSuccess()* void
+  +onError(e: Exception)* void
+}
+<<interface>> AdminRepository.DeleteUserCallback
+class AdminRepository.DeleteEventCallback {
+  +onSuccess()* void
+  +onError(e: Exception)* void
+}
+<<interface>> AdminRepository.DeleteEventCallback
+class AdminRepository.updateCallback {
+  +onSuccess()* void
+  +onError(e: Exception)* void
+}
+<<interface>> AdminRepository.updateCallback
+class ImageAdapter.ItemClickListener {
+  +onClick(position: int)* void
+}
+<<interface>> ImageAdapter.ItemClickListener
 class UsersListAdapter {
   -context: Context
   -users: List
@@ -103,6 +81,49 @@ class UserFragment {
   +onResume() void
   +confirmAccountDelete() void
 }
+class AdminRepository.OnCompleteListener {
+  +onComplete(result: Object)* void
+}
+<<interface>> AdminRepository.OnCompleteListener
+class BrowseUsersFragment {
+  -usersListView: ListView
+  -adapter: UsersListAdapter
+  -users: List
+  -adminRepository: AdminRepository
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+}
+class AdminModeManager {
+  -PREFS_NAME: String$
+  -KEY_ADMIN_MODE: String$
+  -TAG: String$
+  -instance: AdminModeManager$
+  -prefs: SharedPreferences
+  -adminModeLiveData: MutableLiveData
+  -db: FirebaseFirestore
+  -auth: FirebaseAuth
+  -userDocListener: DocumentReference
+  -navController: NavController
+  -context: Context
+  +getInstance(context: Context)$ AdminModeManager
+  +setNavController(navController: NavController) void
+  +startMonitoringAdminStatus() void
+  +stopMonitoringAdminStatus() void
+  -handleAdminPermissionsRevoked() void
+  +isAdminModeOn() boolean
+  +setAdminModeOn(on: boolean) void
+  +getAdminModeLiveData() LiveData
+}
+class ImageAdapter.ViewHolder {
+  -imageView: ImageView
+  -adapter: ImageAdapter
+  +getImageView() ImageView
+  +onClick(v: View) void
+  +onLongClick(v: View) boolean
+}
+class ImageAdapter.ItemLongClickListener {
+  +onItemLongClick(position: int)* void
+}
+<<interface>> ImageAdapter.ItemLongClickListener
 class BrowseImageFragment {
   -binding: FragmentBrowseImagesBinding
   +TAG: String$
@@ -112,13 +133,6 @@ class BrowseImageFragment {
   +onViewCreated(view: View, savedInstanceState: Bundle) void
   +startDeleteDialog(position: int) void
   +onClick(dialog: DialogInterface, which: int) void
-}
-class ImageAdapter.ViewHolder {
-  -imageView: ImageView
-  -adapter: ImageAdapter
-  +getImageView() ImageView
-  +onClick(v: View) void
-  +onLongClick(v: View) boolean
 }
 class ImageAdapter {
   ~images: List
@@ -132,40 +146,26 @@ class ImageAdapter {
   +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
   +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
 }
-class ImageAdapter.ItemClickListener {
-  +onClick(position: int)* void
-}
-<<interface>> ImageAdapter.ItemClickListener
-class AdminRepository.updateCallback {
-  +onSuccess()* void
-  +onError(e: Exception)* void
-}
-<<interface>> AdminRepository.updateCallback
-class AdminRepository.DeleteUserCallback {
-  +onSuccess()* void
-  +onError(e: Exception)* void
-}
-<<interface>> AdminRepository.DeleteUserCallback
-class BrowseUsersFragment {
-  -usersListView: ListView
-  -adapter: UsersListAdapter
-  -users: List
-  -adminRepository: AdminRepository
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-}
-class AdminRepository.DeleteEventCallback {
-  +onSuccess()* void
-  +onError(e: Exception)* void
-}
-<<interface>> AdminRepository.DeleteEventCallback
 class AdminRepository.OnErrorCallback {
   +onError(e: Exception)* void
 }
 <<interface>> AdminRepository.OnErrorCallback
-class ImageAdapter.ItemLongClickListener {
-  +onItemLongClick(position: int)* void
+class AdminRepository {
+  -db: FirebaseFirestore
+  +getAllUsers(listener: AdminRepository.OnCompleteListener) void
+  +deleteUser(profile: ProfileModel, callback: AdminRepository.DeleteUserCallback) void
+  +removeUserFromAllEvents(uid: String, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
+  +updateUserRole(profile: ProfileModel, role: ProfileModel.UserRole, callback: AdminRepository.updateCallback) void
+  +deleteEvent(eventId: String, callback: AdminRepository.DeleteEventCallback) void
+  -deleteEventSubcollections(eventId: String, onSuccess: Runnable, onError: AdminRepository.OnErrorCallback) void
+  -removeEventFromAllUsers(eventId: String, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
+  -removeNotificationsAboutEvent(eventId: String, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
+  -deleteUserEvents(uid: String, eventIds: ArrayList, onComplete: Runnable, onError: AdminRepository.OnErrorCallback) void
+  -sendRoleChangeNotification(userId: String, newRole: ProfileModel.UserRole) void
+  -sendEventDeletedNotification(eventId: String, eventTitle: String) void
+  -sendNotificationToUsers(eventId: String, eventTitle: String, userIds: ArrayList) void
+  +cleanupNotifications() void
 }
-<<interface>> ImageAdapter.ItemLongClickListener
 AllNotificationsFragment --|> Fragment
 BrowseImageFragment --|> Fragment
 BrowseImageFragment ..|> DialogInterface.OnClickListener
