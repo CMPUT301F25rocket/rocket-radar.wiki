@@ -8,21 +8,11 @@ umlink:
     pattern: com.rocket.radar.notifications
 ---
 classDiagram
-class NotificationAdapter.EmptyViewHolder
-class NotificationFragment {
-  -notificationRecyclerView: RecyclerView
-  -emptyNotificationsTextView: TextView
-  -backButton: Button
-  -adapter: NotificationAdapter
-  -notificationRepository: NotificationRepository
-  -adapterObserver: RecyclerView.AdapterDataObserver
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -setupRecyclerView() void
-  -setupClickListeners() void
-  -observeNotifications() void
-  -checkEmpty() void
-  +onDestroyView() void
+class NotificationAdapter.NotificationViewHolder {
+  ~eventImage: ImageView
+  ~eventTitle: TextView
+  ~notificationType: TextView
+  ~unreadIndicator: View
 }
 class Notification {
   -eventTitle: String
@@ -44,6 +34,11 @@ class Notification {
   +setReadStatus(readStatus: boolean) void
   +setUserNotificationId(userNotificationId: String) void
 }
+class NotificationAdapter.OnItemClickListener {
+  +onItemClick(position: int)* void
+}
+<<interface>> NotificationAdapter.OnItemClickListener
+class NotificationAdapter.EmptyViewHolder
 class NotificationRepository {
   -TAG: String$
   -db: FirebaseFirestore
@@ -54,6 +49,28 @@ class NotificationRepository {
   -createAndFanOutNotification(title: String, body: String, eventId: String, usersToNotify: List) void
   +getAllNotifications() LiveData
   +sendNotificationToOrganizer(title: String, body: String, event: Event) void
+}
+class NotificationFragment {
+  -notificationRecyclerView: RecyclerView
+  -emptyNotificationsTextView: TextView
+  -backButton: Button
+  -adapter: NotificationAdapter
+  -notificationRepository: NotificationRepository
+  -adapterObserver: RecyclerView.AdapterDataObserver
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -setupRecyclerView() void
+  -setupClickListeners() void
+  -observeNotifications() void
+  -checkEmpty() void
+  +onDestroyView() void
+}
+class MyFirebaseMessagingService {
+  -TAG: String$
+  -CHANNEL_ID: String$
+  +onMessageReceived(remoteMessage: RemoteMessage) void
+  -sendSystemNotification(title: String, body: String) void
+  +onNewToken(token: String) void
 }
 class NotificationAdapter {
   -VIEW_TYPE_NOTIFICATION: int$
@@ -81,23 +98,6 @@ class NotificationAdapter {
 }
 class NotificationAdapter.SeparatorViewHolder {
   ~separatorText: TextView
-}
-class NotificationAdapter.NotificationViewHolder {
-  ~eventImage: ImageView
-  ~eventTitle: TextView
-  ~notificationType: TextView
-  ~unreadIndicator: View
-}
-class NotificationAdapter.OnItemClickListener {
-  +onItemClick(position: int)* void
-}
-<<interface>> NotificationAdapter.OnItemClickListener
-class MyFirebaseMessagingService {
-  -TAG: String$
-  -CHANNEL_ID: String$
-  +onMessageReceived(remoteMessage: RemoteMessage) void
-  -sendSystemNotification(title: String, body: String) void
-  +onNewToken(token: String) void
 }
 MyFirebaseMessagingService --|> FirebaseMessagingService
 NotificationAdapter --|> RecyclerView.Adapter
