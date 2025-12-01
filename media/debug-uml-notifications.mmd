@@ -8,32 +8,10 @@ umlink:
     pattern: com.rocket.radar.notifications
 ---
 classDiagram
-class MyFirebaseMessagingService {
-  -TAG: String$
-  -CHANNEL_ID: String$
-  +onMessageReceived(remoteMessage: RemoteMessage) void
-  -sendSystemNotification(title: String, body: String) void
-  +onNewToken(token: String) void
+class NotificationAdapter.OnItemClickListener {
+  +onItemClick(position: int)* void
 }
-class NotificationAdapter.EmptyViewHolder
-class NotificationAdapter.SeparatorViewHolder {
-  ~separatorText: TextView
-}
-class NotificationFragment {
-  -notificationRecyclerView: RecyclerView
-  -emptyNotificationsTextView: TextView
-  -backButton: Button
-  -adapter: NotificationAdapter
-  -notificationRepository: NotificationRepository
-  -adapterObserver: RecyclerView.AdapterDataObserver
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -setupRecyclerView() void
-  -setupClickListeners() void
-  -observeNotifications() void
-  -checkEmpty() void
-  +onDestroyView() void
-}
+<<interface>> NotificationAdapter.OnItemClickListener
 class NotificationAdapter {
   -VIEW_TYPE_NOTIFICATION: int$
   -VIEW_TYPE_SEPARATOR: int$
@@ -58,26 +36,12 @@ class NotificationAdapter {
   +getItemCount() int
   +getLastClickedPosition() int
 }
-class NotificationAdapter.NotificationViewHolder {
-  ~eventImage: ImageView
-  ~eventTitle: TextView
-  ~notificationType: TextView
-  ~unreadIndicator: View
-}
-class NotificationAdapter.OnItemClickListener {
-  +onItemClick(position: int)* void
-}
-<<interface>> NotificationAdapter.OnItemClickListener
-class NotificationRepository {
+class MyFirebaseMessagingService {
   -TAG: String$
-  -db: FirebaseFirestore
-  -userNotificationsRef: CollectionReference
-  +getMyNotifications() LiveData
-  +markNotificationAsRead(userNotificationId: String) void
-  +sendNotificationToGroup(title: String, body: String, eventId: String, groupCollection: String) void
-  -createAndFanOutNotification(title: String, body: String, eventId: String, usersToNotify: List) void
-  +getAllNotifications() LiveData
-  +sendNotificationToOrganizer(title: String, body: String, event: Event) void
+  -CHANNEL_ID: String$
+  +onMessageReceived(remoteMessage: RemoteMessage) void
+  -sendSystemNotification(title: String, body: String) void
+  +onNewToken(token: String) void
 }
 class Notification {
   -eventTitle: String
@@ -98,6 +62,42 @@ class Notification {
   +getUserNotificationId() String
   +setReadStatus(readStatus: boolean) void
   +setUserNotificationId(userNotificationId: String) void
+}
+class NotificationAdapter.EmptyViewHolder
+class NotificationAdapter.SeparatorViewHolder {
+  ~separatorText: TextView
+}
+class NotificationRepository {
+  -TAG: String$
+  -db: FirebaseFirestore
+  -userNotificationsRef: CollectionReference
+  +getMyNotifications() LiveData
+  +markNotificationAsRead(userNotificationId: String) void
+  +sendNotificationToGroup(title: String, body: String, eventId: String, groupCollection: String) void
+  -createAndFanOutNotification(title: String, body: String, eventId: String, usersToNotify: List) void
+  +getAllNotifications() LiveData
+  +sendNotificationToOrganizer(title: String, body: String, event: Event) void
+}
+class NotificationAdapter.NotificationViewHolder {
+  ~eventImage: ImageView
+  ~eventTitle: TextView
+  ~notificationType: TextView
+  ~unreadIndicator: View
+}
+class NotificationFragment {
+  -notificationRecyclerView: RecyclerView
+  -emptyNotificationsTextView: TextView
+  -backButton: Button
+  -adapter: NotificationAdapter
+  -notificationRepository: NotificationRepository
+  -adapterObserver: RecyclerView.AdapterDataObserver
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -setupRecyclerView() void
+  -setupClickListeners() void
+  -observeNotifications() void
+  -checkEmpty() void
+  +onDestroyView() void
 }
 MyFirebaseMessagingService --|> FirebaseMessagingService
 NotificationAdapter --|> RecyclerView.Adapter

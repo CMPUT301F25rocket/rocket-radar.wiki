@@ -20,11 +20,21 @@ class ProfileRepository {
   +updateUserProfileLocation(uid: String, location: GeoPoint) void
   +updateUserInvitedList(uid: String, eventId: String) void
 }
-class InputValidator {
-  +isValidEmail(email: String)$ boolean
-  +isValidPhone(phone: String)$ boolean
-  +cleanText(field: TextInputEditText)$ String
+class ProfileRepository.ReadCallback {
+  +onProfileLoaded(profile: ProfileModel)* void
+  +onError(e: Exception)* void
 }
+<<interface>> ProfileRepository.ReadCallback
+class ProfileModel.UserRole {
+  ENTRANT
+  ORGANIZER
+  ADMIN
+  -VALUES: ProfileModel.UserRole[]$
+  +values()$ ProfileModel.UserRole[]
+  +valueOf(name: String)$ ProfileModel.UserRole
+  -values()$ ProfileModel.UserRole[]
+}
+<<enumeration>> ProfileModel.UserRole
 class ProfileRepository.WriteCallback {
   +onSuccess()* void
   +onError(e: Exception)* void
@@ -67,38 +77,6 @@ class AccountSettingsFragment {
   -uid: String
   +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
   +confirmAccountDelete() void
-}
-class ProfileRepository.ReadCallback {
-  +onProfileLoaded(profile: ProfileModel)* void
-  +onError(e: Exception)* void
-}
-<<interface>> ProfileRepository.ReadCallback
-class ProfileModel.UserRole {
-  ENTRANT
-  ORGANIZER
-  ADMIN
-  -VALUES: ProfileModel.UserRole[]$
-  +values()$ ProfileModel.UserRole[]
-  +valueOf(name: String)$ ProfileModel.UserRole
-  -values()$ ProfileModel.UserRole[]
-}
-<<enumeration>> ProfileModel.UserRole
-class ProfileViewModel {
-  -TAG: String$
-  -db: FirebaseFirestore
-  -auth: FirebaseAuth
-  -profileRepository: ProfileRepository
-  -profileListenerRegistration: ListenerRegistration
-  -profileLiveData: MutableLiveData
-  -deleteSuccess: MutableLiveData
-  +getProfileLiveData() LiveData
-  +getDeleteSuccess() LiveData
-  +setUserIdForProfileListener(uid: String) void
-  +deleteProfile(profile: ProfileModel) void
-  +updateProfile(profile: ProfileModel) void
-  +getProfile(uid: String) void
-  +updateLastLogin(uid: String) void
-  #onCleared() void
 }
 class ProfileModel {
   -uid: String
@@ -152,6 +130,28 @@ class ProfileModel {
   +removeOnWaitlistEventId(eventId: String) void
   +removeOnMyEventId(eventId: String) void
   +clearOnWaitlistEventIds() void
+}
+class ProfileViewModel {
+  -TAG: String$
+  -db: FirebaseFirestore
+  -auth: FirebaseAuth
+  -profileRepository: ProfileRepository
+  -profileListenerRegistration: ListenerRegistration
+  -profileLiveData: MutableLiveData
+  -deleteSuccess: MutableLiveData
+  +getProfileLiveData() LiveData
+  +getDeleteSuccess() LiveData
+  +setUserIdForProfileListener(uid: String) void
+  +deleteProfile(profile: ProfileModel) void
+  +updateProfile(profile: ProfileModel) void
+  +getProfile(uid: String) void
+  +updateLastLogin(uid: String) void
+  #onCleared() void
+}
+class InputValidator {
+  +isValidEmail(email: String)$ boolean
+  +isValidPhone(phone: String)$ boolean
+  +cleanText(field: TextInputEditText)$ String
 }
 AccountSettingsFragment --|> Fragment
 ProfileFragment --|> Fragment

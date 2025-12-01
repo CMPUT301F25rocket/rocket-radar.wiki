@@ -8,13 +8,6 @@ umlink:
     pattern: com.rocket.radar.loadingscreen
 ---
 classDiagram
-class LoadingManager {
-  -overlayView: View
-  -loadingText: TextView
-  -radarView: RadarView
-  +show(message: String) void
-  +hide() void
-}
 class RadarView {
   -gridPaint: Paint
   -sweepPaint: Paint
@@ -33,5 +26,12 @@ class RadarView {
   #onDraw(canvas: Canvas) void
   +startAnimation() void
   +stopAnimation() void
+}
+class LoadingManager {
+  -overlayView: View
+  -loadingText: TextView
+  -radarView: RadarView
+  +show(message: String) void
+  +hide() void
 }
 RadarView --|> View
