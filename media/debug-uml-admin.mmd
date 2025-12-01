@@ -8,11 +8,23 @@ umlink:
     pattern: com.rocket.radar.admin
 ---
 classDiagram
-class AdminRepository.updateCallback {
-  +onSuccess()* void
-  +onError(e: Exception)* void
+class UsersListAdapter {
+  -context: Context
+  -users: List
+  +getView(position: int, convertView: View, parent: ViewGroup) View
 }
-<<interface>> AdminRepository.updateCallback
+class ImageAdapter {
+  ~images: List
+  -clickListeners: ArrayList
+  -longClickListeners: ArrayList
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) ImageAdapter.ViewHolder
+  +onBindViewHolder(holder: ImageAdapter.ViewHolder, position: int) void
+  +addOnItemClickListener(clickListener: ImageAdapter.ItemClickListener) void
+  +addOnItemLongClickListener(longClickListener: ImageAdapter.ItemLongClickListener) void
+  +getItemCount() int
+  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
+  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
+}
 class UserFragment {
   -USER_PROFILE: String$
   -FIRST_ADMIN: String$
@@ -44,32 +56,38 @@ class UserFragment {
   +onResume() void
   +confirmAccountDelete() void
 }
-class AdminRepository.OnCompleteListener {
-  +onComplete(result: Object)* void
+class BrowseImageFragment {
+  -binding: FragmentBrowseImagesBinding
+  +TAG: String$
+  -events: List
+  -dialogContextEvent: Event
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  +startDeleteDialog(position: int) void
+  +onClick(dialog: DialogInterface, which: int) void
 }
-<<interface>> AdminRepository.OnCompleteListener
-class AdminRepository.OnErrorCallback {
+class AdminRepository.DeleteEventCallback {
+  +onSuccess()* void
   +onError(e: Exception)* void
 }
-<<interface>> AdminRepository.OnErrorCallback
-class ImageAdapter {
-  ~images: List
-  -clickListeners: ArrayList
-  -longClickListeners: ArrayList
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) ImageAdapter.ViewHolder
-  +onBindViewHolder(holder: ImageAdapter.ViewHolder, position: int) void
-  +addOnItemClickListener(clickListener: ImageAdapter.ItemClickListener) void
-  +addOnItemLongClickListener(longClickListener: ImageAdapter.ItemLongClickListener) void
-  +getItemCount() int
-  +onBindViewHolder(holder: RecyclerView.ViewHolder, position: int) void
-  +onCreateViewHolder(parent: ViewGroup, viewType: int) RecyclerView.ViewHolder
-}
-class ImageAdapter.ViewHolder {
-  -imageView: ImageView
-  -adapter: ImageAdapter
-  +getImageView() ImageView
-  +onClick(v: View) void
-  +onLongClick(v: View) boolean
+<<interface>> AdminRepository.DeleteEventCallback
+class AllNotificationsFragment {
+  -notificationRecyclerView: RecyclerView
+  -emptyNotificationsTextView: TextView
+  -backButton: Button
+  -headerTextView: TextView
+  -adapter: NotificationAdapter
+  -notificationRepository: NotificationRepository
+  -adapterObserver: RecyclerView.AdapterDataObserver
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -setupRecyclerView() void
+  -setupClickListeners() void
+  -observeNotifications() void
+  -updateEmptyState() void
+  -updateHeaderCount(count: int) void
+  +onDestroyView() void
+  +onResume() void
 }
 class AdminModeManager {
   -PREFS_NAME: String$
@@ -92,29 +110,41 @@ class AdminModeManager {
   +setAdminModeOn(on: boolean) void
   +getAdminModeLiveData() LiveData
 }
-class AllNotificationsFragment {
-  -notificationRecyclerView: RecyclerView
-  -emptyNotificationsTextView: TextView
-  -backButton: Button
-  -headerTextView: TextView
-  -adapter: NotificationAdapter
-  -notificationRepository: NotificationRepository
-  -adapterObserver: RecyclerView.AdapterDataObserver
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -setupRecyclerView() void
-  -setupClickListeners() void
-  -observeNotifications() void
-  -updateEmptyState() void
-  -updateHeaderCount(count: int) void
-  +onDestroyView() void
-  +onResume() void
+class AdminRepository.OnErrorCallback {
+  +onError(e: Exception)* void
 }
-class AdminRepository.DeleteEventCallback {
+<<interface>> AdminRepository.OnErrorCallback
+class ImageAdapter.ItemLongClickListener {
+  +onItemLongClick(position: int)* void
+}
+<<interface>> ImageAdapter.ItemLongClickListener
+class BrowseUsersFragment {
+  -usersListView: ListView
+  -adapter: UsersListAdapter
+  -users: List
+  -adminRepository: AdminRepository
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+}
+class AdminRepository.DeleteUserCallback {
   +onSuccess()* void
   +onError(e: Exception)* void
 }
-<<interface>> AdminRepository.DeleteEventCallback
+<<interface>> AdminRepository.DeleteUserCallback
+class ImageAdapter.ItemClickListener {
+  +onClick(position: int)* void
+}
+<<interface>> ImageAdapter.ItemClickListener
+class ImageAdapter.ViewHolder {
+  -imageView: ImageView
+  -adapter: ImageAdapter
+  +getImageView() ImageView
+  +onClick(v: View) void
+  +onLongClick(v: View) boolean
+}
+class AdminRepository.OnCompleteListener {
+  +onComplete(result: Object)* void
+}
+<<interface>> AdminRepository.OnCompleteListener
 class AdminRepository {
   -db: FirebaseFirestore
   +getAllUsers(listener: AdminRepository.OnCompleteListener) void
@@ -131,41 +161,11 @@ class AdminRepository {
   -sendNotificationToUsers(eventId: String, eventTitle: String, userIds: ArrayList) void
   +cleanupNotifications() void
 }
-class BrowseImageFragment {
-  -binding: FragmentBrowseImagesBinding
-  +TAG: String$
-  -events: List
-  -dialogContextEvent: Event
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  +startDeleteDialog(position: int) void
-  +onClick(dialog: DialogInterface, which: int) void
-}
-class BrowseUsersFragment {
-  -usersListView: ListView
-  -adapter: UsersListAdapter
-  -users: List
-  -adminRepository: AdminRepository
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-}
-class AdminRepository.DeleteUserCallback {
+class AdminRepository.updateCallback {
   +onSuccess()* void
   +onError(e: Exception)* void
 }
-<<interface>> AdminRepository.DeleteUserCallback
-class ImageAdapter.ItemLongClickListener {
-  +onItemLongClick(position: int)* void
-}
-<<interface>> ImageAdapter.ItemLongClickListener
-class UsersListAdapter {
-  -context: Context
-  -users: List
-  +getView(position: int, convertView: View, parent: ViewGroup) View
-}
-class ImageAdapter.ItemClickListener {
-  +onClick(position: int)* void
-}
-<<interface>> ImageAdapter.ItemClickListener
+<<interface>> AdminRepository.updateCallback
 AllNotificationsFragment --|> Fragment
 BrowseImageFragment --|> Fragment
 BrowseImageFragment ..|> DialogInterface.OnClickListener
