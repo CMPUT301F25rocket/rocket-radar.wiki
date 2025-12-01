@@ -18,6 +18,7 @@
 ### Matthew
 
 ### Laurie
+- Busy making robot dog for CMPUT 312 Final.
 
 ## Sprint
 
@@ -45,4 +46,4 @@
 ### Matthew
 
 ### Laurie
-
+- Busy making robot dog for CMPUT 312 Final.
