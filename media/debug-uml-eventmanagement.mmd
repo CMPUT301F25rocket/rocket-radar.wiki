@@ -11,6 +11,23 @@ umlink:
     pattern: com.rocket.radar.eventmanagement
 ---
 classDiagram
+class EventGeneralFragment {
+  -TAG: String$
+  -binding: ViewInputEventGeneralBinding
+  -viewModel: EventGeneralViewModel
+  -pickMedia: ActivityResultLauncher
+  -googleMap: GoogleMap
+  -autocompleteFragment: AutocompleteSupportFragment
+  +onCreate(savedInstanceState: Bundle) void
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -updateMapLocation() void
+  -setupImagePicker() void
+  +valid(inputFragment: InputFragment) boolean
+  +extract(builder: Event.Builder) Event.Builder
+  +onDestroyView() void
+  +onMapReady(googleMap: GoogleMap) void
+}
 class EventGeneralViewModel {
   -eventGeneralFragment: EventGeneralFragment
   +title: MutableLiveData
@@ -21,6 +38,19 @@ class EventGeneralViewModel {
   +locationLongitude: MutableLiveData
   +locationName: MutableLiveData
   +categories: MutableLiveData
+}
+class EventLotteryFragment {
+  -TAG: String$
+  -binding: ViewInputEventLotteryBinding
+  -viewModel: EventLotteryViewModel
+  -bottomSheetProvider: BottomSheetProvider
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -setupDateTimePickers() void
+  -setupInputListeners() void
+  +valid(inputFragment: InputFragment) boolean
+  +extract(builder: Event.Builder) Event.Builder
+  +onDestroyView() void
 }
 class CreateEventActivity {
   +TAG: String$
@@ -38,6 +68,16 @@ class CreateEventActivity {
   +openTimeBottomSheet(sink: MutableLiveData, view: View) void
   +onDestroy() void
 }
+class BottomSheetProvider {
+  +openCalendarBottomSheet(sink: MutableLiveData, view: View)* void
+  +openTimeBottomSheet(sink: MutableLiveData, view: View)* void
+}
+<<interface>> BottomSheetProvider
+class InputFragment {
+  +valid(inputFragment: InputFragment)* boolean
+  +extract(builder: Event.Builder)* Event.Builder
+}
+<<interface>> InputFragment
 class EventLotteryViewModel {
   -eventLotteryFragment: EventLotteryFragment
   -dateFormatter: SimpleDateFormat
@@ -74,46 +114,6 @@ class Section {
   -values()$ Section[]
 }
 <<enumeration>> Section
-class BottomSheetProvider {
-  +openCalendarBottomSheet(sink: MutableLiveData, view: View)* void
-  +openTimeBottomSheet(sink: MutableLiveData, view: View)* void
-}
-<<interface>> BottomSheetProvider
-class InputFragment {
-  +valid(inputFragment: InputFragment)* boolean
-  +extract(builder: Event.Builder)* Event.Builder
-}
-<<interface>> InputFragment
-class EventLotteryFragment {
-  -TAG: String$
-  -binding: ViewInputEventLotteryBinding
-  -viewModel: EventLotteryViewModel
-  -bottomSheetProvider: BottomSheetProvider
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -setupDateTimePickers() void
-  -setupInputListeners() void
-  +valid(inputFragment: InputFragment) boolean
-  +extract(builder: Event.Builder) Event.Builder
-  +onDestroyView() void
-}
-class EventGeneralFragment {
-  -TAG: String$
-  -binding: ViewInputEventGeneralBinding
-  -viewModel: EventGeneralViewModel
-  -pickMedia: ActivityResultLauncher
-  -googleMap: GoogleMap
-  -autocompleteFragment: AutocompleteSupportFragment
-  +onCreate(savedInstanceState: Bundle) void
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -updateMapLocation() void
-  -setupImagePicker() void
-  +valid(inputFragment: InputFragment) boolean
-  +extract(builder: Event.Builder) Event.Builder
-  +onDestroyView() void
-  +onMapReady(googleMap: GoogleMap) void
-}
 class Time {
   -hour: int
   -minute: int

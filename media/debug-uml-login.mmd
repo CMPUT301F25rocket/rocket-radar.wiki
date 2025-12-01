@@ -8,9 +8,12 @@ umlink:
     pattern: com.rocket.radar.login
 ---
 classDiagram
-class LoginCriteriaFragment {
-  -button_back: ImageButton
+class LoginViewFragment {
+  ~mAuth: FirebaseAuth
+  -button_start_scanning: Button
+  -button_criteria: Button
   +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
 }
 class LoginStartScanningFragment {
   -button_continue: Button
@@ -29,12 +32,9 @@ class LoginStartScanningFragment {
   -updateOrCreateUser() void
   -saveProfile(uid: String) void
 }
-class LoginViewFragment {
-  ~mAuth: FirebaseAuth
-  -button_start_scanning: Button
-  -button_criteria: Button
+class LoginCriteriaFragment {
+  -button_back: ImageButton
   +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
 }
 LoginCriteriaFragment --|> Fragment
 LoginStartScanningFragment --|> Fragment
