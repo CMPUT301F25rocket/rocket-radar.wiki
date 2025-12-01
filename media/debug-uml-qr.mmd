@@ -8,10 +8,6 @@ umlink:
     pattern: com.rocket.radar.qr
 ---
 classDiagram
-class QRGenerator {
-  +formatLink(eventId: String)$ String
-  +generate(content: String)$ Bitmap
-}
 class QRDialog {
   +TAG: String$
   -bitmap: Bitmap
@@ -20,5 +16,9 @@ class QRDialog {
   +onCreateDialog(savedInstanceState: Bundle) Dialog
   -buttonClick(dialog: DialogInterface, which: int) void
   -shareQrCode() void
+}
+class QRGenerator {
+  +formatLink(eventId: String)$ String
+  +generate(content: String)$ Bitmap
 }
 QRDialog --|> DialogFragment

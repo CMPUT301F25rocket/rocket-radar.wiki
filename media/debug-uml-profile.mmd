@@ -8,6 +8,28 @@ umlink:
     pattern: com.rocket.radar.profile
 ---
 classDiagram
+class ProfileRepository {
+  -TAG: String$
+  -db: FirebaseFirestore
+  +readProfile(uid: String, callback: ProfileRepository.ReadCallback) void
+  +writeProfile(profile: ProfileModel, callback: ProfileRepository.WriteCallback) void
+  +deleteAccount(user: FirebaseUser, profile: ProfileModel, callback: ProfileRepository.WriteCallback) void
+  +addEventIdToWaitlist(uid: String, eventId: String, callback: ProfileRepository.WriteCallback) void
+  +addEventIdToMyEvent(uid: String, eventId: String, callback: ProfileRepository.WriteCallback) void
+  +updateLastLogin(uid: String) void
+  +updateUserProfileLocation(uid: String, location: GeoPoint) void
+  +updateUserInvitedList(uid: String, eventId: String) void
+}
+class InputValidator {
+  +isValidEmail(email: String)$ boolean
+  +isValidPhone(phone: String)$ boolean
+  +cleanText(field: TextInputEditText)$ String
+}
+class ProfileRepository.WriteCallback {
+  +onSuccess()* void
+  +onError(e: Exception)* void
+}
+<<interface>> ProfileRepository.WriteCallback
 class ProfileFragment {
   -accountSettingsButton: ImageButton
   -criteriaButton: MaterialButton
@@ -30,23 +52,54 @@ class ProfileFragment {
   +onEventClick(position: int, itemView: View) void
   +onResume() void
 }
-class ProfileRepository {
-  -TAG: String$
-  -db: FirebaseFirestore
-  +readProfile(uid: String, callback: ProfileRepository.ReadCallback) void
-  +writeProfile(profile: ProfileModel, callback: ProfileRepository.WriteCallback) void
-  +deleteAccount(user: FirebaseUser, profile: ProfileModel, callback: ProfileRepository.WriteCallback) void
-  +addEventIdToWaitlist(uid: String, eventId: String, callback: ProfileRepository.WriteCallback) void
-  +addEventIdToMyEvent(uid: String, eventId: String, callback: ProfileRepository.WriteCallback) void
-  +updateLastLogin(uid: String) void
-  +updateUserProfileLocation(uid: String, location: GeoPoint) void
-  +updateUserInvitedList(uid: String, eventId: String) void
+class AccountSettingsFragment {
+  -backButton: MaterialButton
+  -saveButton: MaterialButton
+  -deleteButton: MaterialButton
+  -adminButton: MaterialButton
+  -usernameField: TextInputEditText
+  -emailField: TextInputEditText
+  -phoneNumberField: TextInputEditText
+  -notificationsEnabled: MaterialSwitch
+  -geolocationEnabled: MaterialSwitch
+  -profileViewModel: ProfileViewModel
+  -adminModeManager: AdminModeManager
+  -uid: String
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +confirmAccountDelete() void
 }
-class ProfileRepository.WriteCallback {
-  +onSuccess()* void
+class ProfileRepository.ReadCallback {
+  +onProfileLoaded(profile: ProfileModel)* void
   +onError(e: Exception)* void
 }
-<<interface>> ProfileRepository.WriteCallback
+<<interface>> ProfileRepository.ReadCallback
+class ProfileModel.UserRole {
+  ENTRANT
+  ORGANIZER
+  ADMIN
+  -VALUES: ProfileModel.UserRole[]$
+  +values()$ ProfileModel.UserRole[]
+  +valueOf(name: String)$ ProfileModel.UserRole
+  -values()$ ProfileModel.UserRole[]
+}
+<<enumeration>> ProfileModel.UserRole
+class ProfileViewModel {
+  -TAG: String$
+  -db: FirebaseFirestore
+  -auth: FirebaseAuth
+  -profileRepository: ProfileRepository
+  -profileListenerRegistration: ListenerRegistration
+  -profileLiveData: MutableLiveData
+  -deleteSuccess: MutableLiveData
+  +getProfileLiveData() LiveData
+  +getDeleteSuccess() LiveData
+  +setUserIdForProfileListener(uid: String) void
+  +deleteProfile(profile: ProfileModel) void
+  +updateProfile(profile: ProfileModel) void
+  +getProfile(uid: String) void
+  +updateLastLogin(uid: String) void
+  #onCleared() void
+}
 class ProfileModel {
   -uid: String
   -name: String
@@ -99,59 +152,6 @@ class ProfileModel {
   +removeOnWaitlistEventId(eventId: String) void
   +removeOnMyEventId(eventId: String) void
   +clearOnWaitlistEventIds() void
-}
-class AccountSettingsFragment {
-  -backButton: MaterialButton
-  -saveButton: MaterialButton
-  -deleteButton: MaterialButton
-  -adminButton: MaterialButton
-  -usernameField: TextInputEditText
-  -emailField: TextInputEditText
-  -phoneNumberField: TextInputEditText
-  -notificationsEnabled: MaterialSwitch
-  -geolocationEnabled: MaterialSwitch
-  -profileViewModel: ProfileViewModel
-  -adminModeManager: AdminModeManager
-  -uid: String
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +confirmAccountDelete() void
-}
-class InputValidator {
-  +isValidEmail(email: String)$ boolean
-  +isValidPhone(phone: String)$ boolean
-  +cleanText(field: TextInputEditText)$ String
-}
-class ProfileModel.UserRole {
-  ENTRANT
-  ORGANIZER
-  ADMIN
-  -VALUES: ProfileModel.UserRole[]$
-  +values()$ ProfileModel.UserRole[]
-  +valueOf(name: String)$ ProfileModel.UserRole
-  -values()$ ProfileModel.UserRole[]
-}
-<<enumeration>> ProfileModel.UserRole
-class ProfileRepository.ReadCallback {
-  +onProfileLoaded(profile: ProfileModel)* void
-  +onError(e: Exception)* void
-}
-<<interface>> ProfileRepository.ReadCallback
-class ProfileViewModel {
-  -TAG: String$
-  -db: FirebaseFirestore
-  -auth: FirebaseAuth
-  -profileRepository: ProfileRepository
-  -profileListenerRegistration: ListenerRegistration
-  -profileLiveData: MutableLiveData
-  -deleteSuccess: MutableLiveData
-  +getProfileLiveData() LiveData
-  +getDeleteSuccess() LiveData
-  +setUserIdForProfileListener(uid: String) void
-  +deleteProfile(profile: ProfileModel) void
-  +updateProfile(profile: ProfileModel) void
-  +getProfile(uid: String) void
-  +updateLastLogin(uid: String) void
-  #onCleared() void
 }
 AccountSettingsFragment --|> Fragment
 ProfileFragment --|> Fragment

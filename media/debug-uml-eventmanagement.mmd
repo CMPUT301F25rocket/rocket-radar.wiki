@@ -11,25 +11,30 @@ umlink:
     pattern: com.rocket.radar.eventmanagement
 ---
 classDiagram
-class InputFragment {
-  +valid(inputFragment: InputFragment)* boolean
-  +extract(builder: Event.Builder)* Event.Builder
+class Time {
+  -hour: int
+  -minute: int
+  +getHour() int
+  +setHour(hour: int) void
+  +getMinute() int
+  +setMinute(minute: int) void
+  +toString() String
+  +compareTo(o: Time) int
+  +lessThan(o: Time) boolean
+  +compareTo(o: Object) int
 }
-<<interface>> InputFragment
-class Section {
-  GENERAL
-  LOTTERY
-  firstSection
-  lastSection
-  -VALUES: Section[]$
-  +values()$ Section[]
-  +valueOf(name: String)$ Section
-  +getTitle() String
-  +isGeneralValid(title: String, description: String) boolean
-  +isDatetimeValid(eventDate: Date, eventStartTime: Time, eventEndTime: Time) boolean
-  -values()$ Section[]
+class DraftEventsFragment {
+  ~binding: FragmentDraftEventsBinding
+  -createEventLauncher: ActivityResultLauncher
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  +onDestroy() void
 }
-<<enumeration>> Section
+class BottomSheetProvider {
+  +openCalendarBottomSheet(sink: MutableLiveData, view: View)* void
+  +openTimeBottomSheet(sink: MutableLiveData, view: View)* void
+}
+<<interface>> BottomSheetProvider
 class EventLotteryViewModel {
   -dateFormatter: SimpleDateFormat
   +hasWaitlistCapacity: MutableLiveData
@@ -51,6 +56,38 @@ class EventLotteryViewModel {
   +initialSelectionStartDateDisplay() LiveData
   +finalAttendeeSelectionDateDisplay() LiveData
 }
+class Section {
+  GENERAL
+  LOTTERY
+  firstSection
+  lastSection
+  -VALUES: Section[]$
+  +values()$ Section[]
+  +valueOf(name: String)$ Section
+  +getTitle() String
+  +isGeneralValid(title: String, description: String) boolean
+  +isDatetimeValid(eventDate: Date, eventStartTime: Time, eventEndTime: Time) boolean
+  -values()$ Section[]
+}
+<<enumeration>> Section
+class EventLotteryFragment {
+  -TAG: String$
+  -binding: ViewInputEventLotteryBinding
+  -viewModel: EventLotteryViewModel
+  -bottomSheetProvider: BottomSheetProvider
+  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
+  +onViewCreated(view: View, savedInstanceState: Bundle) void
+  -setupDateTimePickers() void
+  -setupInputListeners() void
+  +valid(inputFragment: InputFragment) boolean
+  +extract(builder: Event.Builder) Event.Builder
+  +onDestroyView() void
+}
+class InputFragment {
+  +valid(inputFragment: InputFragment)* boolean
+  +extract(builder: Event.Builder)* Event.Builder
+}
+<<interface>> InputFragment
 class EventGeneralFragment {
   -TAG: String$
   -binding: ViewInputEventGeneralBinding
@@ -68,11 +105,6 @@ class EventGeneralFragment {
   +onDestroyView() void
   +onMapReady(googleMap: GoogleMap) void
 }
-class BottomSheetProvider {
-  +openCalendarBottomSheet(sink: MutableLiveData, view: View)* void
-  +openTimeBottomSheet(sink: MutableLiveData, view: View)* void
-}
-<<interface>> BottomSheetProvider
 class CreateEventActivity {
   +TAG: String$
   ~binding: ActivityCreateEventBinding
@@ -96,38 +128,6 @@ class EventGeneralViewModel {
   +locationLongitude: MutableLiveData
   +locationName: MutableLiveData
   +categories: MutableLiveData
-}
-class DraftEventsFragment {
-  ~binding: FragmentDraftEventsBinding
-  -createEventLauncher: ActivityResultLauncher
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  +onDestroy() void
-}
-class Time {
-  -hour: int
-  -minute: int
-  +getHour() int
-  +setHour(hour: int) void
-  +getMinute() int
-  +setMinute(minute: int) void
-  +toString() String
-  +compareTo(o: Time) int
-  +lessThan(o: Time) boolean
-  +compareTo(o: Object) int
-}
-class EventLotteryFragment {
-  -TAG: String$
-  -binding: ViewInputEventLotteryBinding
-  -viewModel: EventLotteryViewModel
-  -bottomSheetProvider: BottomSheetProvider
-  +onCreateView(inflater: LayoutInflater, container: ViewGroup, savedInstanceState: Bundle) View
-  +onViewCreated(view: View, savedInstanceState: Bundle) void
-  -setupDateTimePickers() void
-  -setupInputListeners() void
-  +valid(inputFragment: InputFragment) boolean
-  +extract(builder: Event.Builder) Event.Builder
-  +onDestroyView() void
 }
 CreateEventActivity --|> AppCompatActivity
 CreateEventActivity ..|> BottomSheetProvider
