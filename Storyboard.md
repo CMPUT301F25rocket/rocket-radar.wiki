@@ -10,10 +10,10 @@ To simulate the app in Figma, go [here](https://www.figma.com/proto/sV9teU2Pgnsu
 
 To view the storyboards in Figma, go [here](https://www.figma.com/design/sV9teU2Pgnsu4BfKCZX0kD/CMPUT-301-Lottery-App?node-id=539-16911&p=f&t=rUphqDL8nxyQCqGg-0)
 ## Organizer Storyboard
-<img alt="OrganizerStoryboard" src="https://github.com/user-attachments/assets/d148d5ae-2763-4d4c-a6f9-852198ec61bb" />
+<img alt="OrganizerStoryboardFinal" src="https://github.com/user-attachments/assets/5b6648a1-f899-485e-9cf8-6bbf73b02299" />
 
-## Moderator Storyboard
-<img alt="ModeratorStoryboardNew" src="https://github.com/user-attachments/assets/017c635b-41eb-4431-aa02-1af36d0f331b" />
+## Admin/Moderator Storyboard
+<img alt="AdminStoryboardFinal" src="https://github.com/user-attachments/assets/42143aa2-a2d7-4ab5-b48b-6e02c3aaba64" />
 
 ## Entrant Storyboard
-<img alt="EntrantStoryboardNew" src="https://github.com/user-attachments/assets/bbd103e5-383d-4147-899c-ab84132e65cb" />
+<img alt="EntrantStoryboardFinal" src="https://github.com/user-attachments/assets/a8adb2ee-ad15-4b1c-a6f9-a8dd9502702a" />
