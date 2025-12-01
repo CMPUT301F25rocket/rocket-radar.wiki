@@ -5,6 +5,13 @@
 - Start working on admin user stories and address TA feedback
 
 ### Bernabe
+- Took on a managerial / planning role for the sprint  
+- Worked closely with Braden to design feature flows before he implemented them  
+- Created the outline and logic structure for how the **Organizer** role should view and manage its events  
+- Coordinated task breakdowns and clarified user story requirements for Braden  
+- Reviewed Braden’s implementations and gave direction on next-step improvements  
+- Helped align the team on consistent patterns for filtering, user-role logic, and event visibility  
+- Provided debugging support and architectural input where needed
 
 ### Braden
 
